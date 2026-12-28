@@ -245,27 +245,64 @@
     }
     .acc-body { display: none; padding: 4px 16px 16px; border-top: 1px solid var(--line); }
     .acc-item.open .acc-body { display: block; }
+    .mushaf-sheet {
+      position: relative;
+      margin: 14px 0;
+      padding: 12px;
+      border-radius: 14px;
+      background:
+        repeating-linear-gradient(45deg, rgba(180, 138, 46, 0.22) 0 6px, rgba(21, 94, 117, 0.16) 6px 12px),
+        #8a7424;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+    .mushaf-inner {
+      border: 2px solid #d4af37;
+      border-radius: 10px;
+      background: #fbf5e4;
+      color: #15181c;
+      padding: 14px 16px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    body:not(.light) .mushaf-inner {
+      background: #f6efe0;
+      color: #15181c;
+    }
+    .mushaf-header {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 45%, #856d1c 50%, #9a7d22 100%);
+      border: 2px solid #d4af37;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      text-align: center;
+      color: #fff8e7;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+    }
+    .mushaf-header-title {
+      font-family: "Amiri", "Noto Naskh Arabic", serif;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.4;
+      direction: rtl;
+    }
+    .mushaf-header-sub {
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
     .ar {
       font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", "Geeza Pro", serif;
       direction: rtl;
-      text-align: right;
+      text-align: justify;
+      text-align-last: right;
       font-size: 30px;
-      line-height: 2.35;
-      margin: 14px 0;
-      padding: 16px 18px;
-      border-radius: 16px;
-      background: #fbf6e9;
-      color: #16181d;
-      border: 1px solid rgba(180, 138, 46, 0.35);
-      box-shadow: inset 0 0 0 3px rgba(180, 138, 46, 0.12);
+      line-height: 2.55;
+      margin: 0;
+      padding: 4px 2px;
+      color: #15181c;
       font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1;
       word-spacing: 2px;
-    }
-    body:not(.light) .ar {
-      background: #141a23;
-      color: #f6efe0;
-      border-color: rgba(245, 158, 11, 0.28);
-      box-shadow: inset 0 0 0 2px rgba(245, 158, 11, 0.08);
     }
     .latin {
       font-size: 15px;
@@ -755,7 +792,14 @@
         <div class="acc-item ${idx === 0 ? "open" : ""}">
           <button class="acc-head" type="button"><span>${it.title}</span><span>▾</span></button>
           <div class="acc-body">
-            ${it.ar ? `<div class="ar" style="font-size:${state.arSize}px">${it.apiSurah ? "" : `<div style="text-align:center;font-size:18px;font-weight:700;color:#8a6417;margin-bottom:8px;">${it.title}</div>`}${it.ar}</div>` : (it.apiSurah ? `<div class="ar" style="font-size:${state.arSize}px"></div>` : "")}
+            ${it.ar ? `
+              <div class="mushaf-sheet">
+                <div class="mushaf-inner">
+                  ${it.apiSurah ? "" : `<div class="mushaf-header"><div class="mushaf-header-title">${it.title}</div><div class="mushaf-header-sub">MUSHAF HATTI</div></div>`}
+                  <div class="ar" style="font-size:${state.arSize}px">${it.ar}</div>
+                </div>
+              </div>
+            ` : (it.apiSurah ? `<div class="mushaf-sheet"><div class="mushaf-inner"><div class="ar" style="font-size:${state.arSize}px"></div></div></div>` : "")}
             ${it.latin ? `<div class="latin">${it.latin}</div>` : ""}
             ${it.m ? `<div class="meaning">${it.m}</div>` : ""}
             ${it.apiSurah ? `<div style="margin-top:10px;"><button class="btn primary load-yasin" type="button">Yâsîn-i Şerîf'in Tamamını Yükle (83 Ayet)</button></div>` : ""}
@@ -868,7 +912,15 @@
         const j = await r.json();
         state.timings = j.data.timings;
         const h = j.data.date.hijri;
-        document.getElementById("hijriLabel").textContent = `${h.day} ${h.month.en} ${h.year}`;
+        const HIJRI_TR = {
+          1: "Muharrem", 2: "Safer", 3: "Rebîülevvel", 4: "Rebîülâhir",
+          5: "Cemâzielevvel", 6: "Cemâzielâhir", 7: "Recep", 8: "Şaban",
+          9: "Ramazan", 10: "Şevval", 11: "Zilkade", 12: "Zilhicce"
+        };
+        const hMonthName = HIJRI_TR[h.number] || h.month.en;
+        state.hijri = { day: Number(h.day), month: Number(h.number), year: Number(h.year) };
+        document.getElementById("hijriLabel").textContent = `${h.day} ${hMonthName} ${h.year}`;
+        renderHadith();
         document.getElementById("gregLabel").textContent = n.toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
         document.getElementById("locLabel").textContent = `${state.gps ? "GPS Konumu" : state.city} · Diyanet`;
         renderVakitler();
@@ -967,28 +1019,71 @@
       }, true);
     });
 
-    const HADITH_BANK = [
-      { t: "Ameller niyetlere göredir; herkese niyet ettiği şey vardır.", s: "Buhârî, Bed'ü'l-Vahy, 1" },
-      { t: "Kolaylaştırınız, zorlaştırmayınız; müjdeleyiniz, nefret ettirmeyiniz.", s: "Buhârî, İlim, 11" },
-      { t: "İnsanların en hayırlısı, insanlara faydalı olandır.", s: "Mu'cemü'l-Evsat" },
-      { t: "Temizlik imanın yarısıdır.", s: "Müslim, Tahâret, 1" },
-      { t: "Müslüman, elinden ve dilinden diğer Müslümanların selamette olduğu kimsedir.", s: "Buhârî, Îmân, 4" },
-      { t: "Sözlerin en hayırlısı Allah'ın kitabı, yolların en hayırlısı Muhammed'in yoludur.", s: "Müslim, Cum'a, 43" },
-      { t: "Güzel söz sadakadır.", s: "Buhârî, Cihâd, 128" },
-      { t: "Kardeşinin yüzüne tebessüm etmen sadakadır.", s: "Tirmizî, Birr, 36" },
-      { t: "Komşusu açken tok yatan bizden değildir.", s: "Hâkim, Müstedrek" },
-      { t: "Dua ibadetin özüdür.", s: "Tirmizî, Daavât, 1" },
-      { t: "Kulun Rabbine en yakın olduğu an secde hâlidir.", s: "Müslim, Salât, 215" },
-      { t: "Kıyamet günü kulun ilk hesaba çekileceği amel namazdır.", s: "Tirmizî, Salât, 188" },
-      { t: "Doğruluk iyiliğe, iyilik cennete götürür.", s: "Buhârî, Edeb, 69" },
-      { t: "Öfkelenme!", s: "Buhârî, Edeb, 76" }
-    ];
+    const HADITH_CATEGORIES = {
+      hicri_yilbasi: {
+        label: "Hicri Yıl Başı (Muharrem)",
+        items: [
+          { t: "Kim Ramazan'dan sonra en faziletli orucu ararsa Muharrem ayında tutsun.", s: "Müslim, Sıyâm, 202" },
+          { t: "Muharrem ayının onuncu günü (Aşûre) orucunun, önceki yılın günahlarına kefaret olmasını Allah'tan umarım.", s: "Müslim, Sıyâm, 197" },
+          { t: "Ameller niyetlere göredir; herkese niyet ettiği şey vardır.", s: "Buhârî, Bed'ü'l-Vahy, 1" }
+        ]
+      },
+      kandil: {
+        label: "Mübarek Gece / Kandil",
+        items: [
+          { t: "Şaban'ın yarısı (Berat gecesi) olduğunda gecesini ibadetle, gündüzünü oruçla geçirin.", s: "İbn Mâce, İkâmetü's-Salât, 191" },
+          { t: "Kim Kadir Gecesi'ni inanarak ve karşılığını Allah'tan umarak ihya ederse geçmiş günahları bağışlanır.", s: "Buhârî, Savm, 6" },
+          { t: "Dua ibadetin özüdür.", s: "Tirmizî, Daavât, 1" }
+        ]
+      },
+      uc_aylar: {
+        label: "Üç Aylar (Recep · Şaban · Ramazan)",
+        items: [
+          { t: "Ramazan ayı girdiğinde cennet kapıları açılır, cehennem kapıları kapanır.", s: "Buhârî, Savm, 5" },
+          { t: "Rasûlullah (s.a.v.) Şaban ayında tuttuğu kadar hiçbir ayda oruç tutmazdı.", s: "Buhârî, Savm, 52" },
+          { t: "Oruç kalkandır; kulun günahlardan korunma vesilesidir.", s: "Nesâî, Sıyâm, 43" }
+        ]
+      },
+      genel: {
+        label: "Günün Hadisi",
+        items: [
+          { t: "Kolaylaştırınız, zorlaştırmayınız; müjdeleyiniz, nefret ettirmeyiniz.", s: "Buhârî, İlim, 11" },
+          { t: "İnsanların en hayırlısı, insanlara faydalı olandır.", s: "Mu'cemü'l-Evsat" },
+          { t: "Temizlik imanın yarısıdır.", s: "Müslim, Tahâret, 1" },
+          { t: "Müslüman, elinden ve dilinden diğer Müslümanların selamette olduğu kimsedir.", s: "Buhârî, Îmân, 4" },
+          { t: "Sözlerin en hayırlısı Allah'ın kitabı, yolların en hayırlısı Muhammed'in yoludur.", s: "Müslim, Cum'a, 43" },
+          { t: "Güzel söz sadakadır.", s: "Buhârî, Cihâd, 128" },
+          { t: "Kardeşinin yüzüne tebessüm etmen sadakadır.", s: "Tirmizî, Birr, 36" },
+          { t: "Komşusu açken tok yatan bizden değildir.", s: "Hâkim, Müstedrek" },
+          { t: "Kulun Rabbine en yakın olduğu an secde hâlidir.", s: "Müslim, Salât, 215" },
+          { t: "Kıyamet günü kulun ilk hesaba çekileceği amel namazdır.", s: "Tirmizî, Salât, 188" },
+          { t: "Doğruluk iyiliğe, iyilik cennete götürür.", s: "Buhârî, Edeb, 69" },
+          { t: "Öfkelenme!", s: "Buhârî, Edeb, 76" }
+        ]
+      }
+    };
+
+    function detectHadithCategory(h) {
+      if (!h) return "genel";
+      if (h.month === 1 && h.day <= 10) return "hicri_yilbasi";
+      const isKandil =
+        (h.month === 7 && (h.day === 1 || h.day === 27)) || // Regaip & Miraç
+        (h.month === 8 && h.day === 15) || // Berat
+        (h.month === 9 && h.day >= 26) || // Kadir civarı
+        (h.month === 3 && h.day === 12);   // Mevlid
+      if (isKandil) return "kandil";
+      if (h.month === 7 || h.month === 8 || h.month === 9) return "uc_aylar";
+      return "genel";
+    }
+
     function renderHadith() {
       const now = new Date();
       const start = new Date(now.getFullYear(), 0, 0);
       const dayOfYear = Math.floor((now - start) / 86400000);
-      const item = HADITH_BANK[dayOfYear % HADITH_BANK.length];
-      document.getElementById("hadithDayLabel").textContent = `Gün ${dayOfYear}`;
+      const catKey = detectHadithCategory(state.hijri);
+      const cat = HADITH_CATEGORIES[catKey];
+      const item = cat.items[dayOfYear % cat.items.length];
+      document.getElementById("hadithDayLabel").textContent = `${cat.label} · Gün ${dayOfYear}`;
       document.getElementById("hadithText").textContent = `“${item.t}”`;
       document.getElementById("hadithSource").textContent = item.s;
     }
