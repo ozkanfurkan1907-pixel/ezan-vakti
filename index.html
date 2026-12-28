@@ -11,7 +11,7 @@
   <meta name="theme-color" content="#070b14" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #070b14;
@@ -232,14 +232,26 @@
     .acc-body { display: none; padding: 4px 16px 16px; border-top: 1px solid var(--line); }
     .acc-item.open .acc-body { display: block; }
     .ar {
-      font-family: "Amiri", "Traditional Arabic", "Geeza Pro", serif;
+      font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", "Geeza Pro", serif;
       direction: rtl;
       text-align: right;
-      font-size: 29px;
-      line-height: 2.25;
+      font-size: 30px;
+      line-height: 2.35;
       margin: 14px 0;
-      color: var(--text);
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: #fbf6e9;
+      color: #16181d;
+      border: 1px solid rgba(180, 138, 46, 0.35);
+      box-shadow: inset 0 0 0 3px rgba(180, 138, 46, 0.12);
+      font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1;
       word-spacing: 2px;
+    }
+    body:not(.light) .ar {
+      background: #141a23;
+      color: #f6efe0;
+      border-color: rgba(245, 158, 11, 0.28);
+      box-shadow: inset 0 0 0 2px rgba(245, 158, 11, 0.08);
     }
     .latin {
       font-size: 15px;
@@ -721,7 +733,7 @@
         <div class="acc-item ${idx === 0 ? "open" : ""}">
           <button class="acc-head" type="button"><span>${it.title}</span><span>▾</span></button>
           <div class="acc-body">
-            ${it.ar ? `<div class="ar" style="font-size:${state.arSize}px">${it.ar}</div>` : (it.apiSurah ? `<div class="ar" style="font-size:${state.arSize}px"></div>` : "")}
+            ${it.ar ? `<div class="ar" style="font-size:${state.arSize}px">${it.apiSurah ? "" : `<div style="text-align:center;font-size:18px;font-weight:700;color:#8a6417;margin-bottom:8px;">${it.title}</div>`}${it.ar}</div>` : (it.apiSurah ? `<div class="ar" style="font-size:${state.arSize}px"></div>` : "")}
             ${it.latin ? `<div class="latin">${it.latin}</div>` : ""}
             ${it.m ? `<div class="meaning">${it.m}</div>` : ""}
             ${it.apiSurah ? `<div style="margin-top:10px;"><button class="btn primary load-yasin" type="button">Yâsîn-i Şerîf'in Tamamını Yükle (83 Ayet)</button></div>` : ""}
