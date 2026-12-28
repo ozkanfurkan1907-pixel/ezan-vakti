@@ -8,160 +8,282 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ezan Vakti" />
-  <meta name="theme-color" content="#090d16" />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #090d16;
-      --surface: #111827;
-      --surface-2: #172033;
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162238;
+      --surface-3: #1e2d4a;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #10b981;
-      --accent-soft: rgba(16, 185, 129, 0.14);
-      --gold: #fbbf24;
+      --accent-glow: rgba(16, 185, 129, 0.2);
+      --gold: #f59e0b;
       --line: rgba(148, 163, 184, 0.14);
       --ok: #22c55e;
-      --warn: #f59e0b;
+      --danger: #ef4444;
     }
     body.light {
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
       --surface: #ffffff;
-      --surface-2: #f1f5f9;
+      --surface-2: #f8fafc;
+      --surface-3: #e2e8f0;
       --text: #0f172a;
-      --muted: #64748b;
+      --muted: #475569;
       --accent: #059669;
-      --accent-soft: rgba(5, 150, 105, 0.1);
+      --accent-glow: rgba(5, 150, 105, 0.12);
+      --gold: #b45309;
       --line: rgba(15, 23, 42, 0.1);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
       min-height: 100vh;
     }
     header {
-      position: sticky; top: 0; z-index: 20;
+      position: sticky; top: 0; z-index: 30;
       display: flex; justify-content: space-between; align-items: center;
       padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
     }
-    header h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.2px; }
-    header small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+    header h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    header small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 500; }
     .actions { display: flex; gap: 8px; }
     .icon-btn {
-      width: 36px; height: 36px; border-radius: 10px;
+      width: 38px; height: 38px; border-radius: 12px;
       border: 1px solid var(--line); background: var(--surface); color: var(--text);
-      font-size: 15px; cursor: pointer;
+      font-size: 16px; cursor: pointer; display: grid; place-items: center;
     }
     main { max-width: 640px; margin: 0 auto; padding: 14px 16px; }
-    .pane { display: none; }
+    .pane { display: none; animation: fadeIn 0.2s ease; }
     .pane.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* MODERN HERO KARTI */
     .hero {
-      background: linear-gradient(160deg, rgba(16,185,129,0.22), var(--surface) 65%);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 18px;
-      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at top right, rgba(16,185,129,0.28), transparent 55%),
+                  linear-gradient(155deg, #0b2520 0%, var(--surface) 68%);
+      border: 1px solid rgba(16,185,129,0.22);
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.28);
     }
-    .hero-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
-    .countdown { font-size: 38px; font-weight: 800; font-variant-numeric: tabular-nums; margin: 6px 0; letter-spacing: 0.5px; }
-    .stats { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; flex-wrap: wrap; }
-    .stats b { color: var(--text); }
+    body.light .hero {
+      background: radial-gradient(circle at top right, rgba(16,185,129,0.2), transparent 55%),
+                  linear-gradient(155deg, #ecfdf5 0%, #ffffff 70%);
+      box-shadow: 0 10px 28px rgba(15,23,42,0.08);
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: var(--muted); }
+    .hero-pill { background: var(--accent-glow); color: var(--accent); padding: 4px 10px; border-radius: 999px; font-weight: 700; }
+    .countdown {
+      font-size: 46px; font-weight: 800; font-variant-numeric: tabular-nums;
+      letter-spacing: -1px; margin: 10px 0 4px; line-height: 1.05;
+    }
+    .hero-sub { font-size: 13px; color: var(--muted); }
+    .progress-wrap { margin-top: 14px; height: 6px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), #34d399); border-radius: 999px; transition: width 0.5s ease; }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px;
+    }
+    .stat-box {
+      background: color-mix(in srgb, var(--surface-2) 80%, transparent);
+      border: 1px solid var(--line); border-radius: 14px; padding: 10px; text-align: center;
+    }
+    .stat-box b { display: block; font-size: 16px; font-weight: 800; }
+    .stat-box span { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+    /* TOOLBAR */
     .toolbar { display: flex; gap: 8px; margin-bottom: 12px; }
     select, input, .btn {
-      border-radius: 12px; border: 1px solid var(--line);
+      border-radius: 14px; border: 1px solid var(--line);
       background: var(--surface); color: var(--text);
-      padding: 10px 12px; font-size: 14px;
+      padding: 11px 13px; font-size: 14px; font-family: inherit;
     }
     select, input { flex: 1; }
-    .btn { cursor: pointer; font-weight: 600; }
+    .btn { cursor: pointer; font-weight: 600; transition: all 0.15s ease; }
     .btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
-    .btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .btn.active { background: var(--accent-glow); border-color: var(--accent); color: var(--accent); }
+
+    /* VAKİTLER LİSTESİ */
+    .vakit-grid { display: flex; flex-direction: column; gap: 8px; }
     .vakit-row {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 14px; border-radius: 14px;
-      background: var(--surface); border: 1px solid var(--line); margin-bottom: 8px;
+      padding: 14px 16px; border-radius: 16px;
+      background: var(--surface); border: 1px solid var(--line);
+      transition: transform 0.12s ease, border-color 0.2s ease;
     }
-    .vakit-row.next { border-color: var(--accent); background: var(--accent-soft); }
+    .vakit-row.next {
+      border-color: var(--accent);
+      background: linear-gradient(90deg, var(--accent-glow), var(--surface));
+    }
     .vakit-left { display: flex; align-items: center; gap: 12px; }
     .chk {
-      width: 24px; height: 24px; border-radius: 8px;
-      border: 1.5px solid var(--muted); background: transparent; color: #fff;
-      font-size: 13px; cursor: pointer; display: grid; place-items: center;
+      width: 26px; height: 26px; border-radius: 9px;
+      border: 2px solid var(--muted); background: transparent; color: #fff;
+      font-size: 14px; font-weight: 800; cursor: pointer; display: grid; place-items: center;
     }
     .chk.done { background: var(--accent); border-color: var(--accent); }
-    .vakit-time { font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
-    .muted-tag { font-size: 11px; color: var(--muted); }
+    .vakit-name { font-weight: 700; font-size: 15px; }
+    .vakit-desc { font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .vakit-time { font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums; }
+
+    /* MODERN KIBLE PUSULASI */
     .card {
       background: var(--surface); border: 1px solid var(--line);
-      border-radius: 18px; padding: 16px; margin-bottom: 12px;
+      border-radius: 22px; padding: 18px; margin-bottom: 12px;
     }
-    /* Pusula */
-    .compass-box { display: flex; flex-direction: column; align-items: center; padding: 10px 0 4px; }
-    .ring {
-      width: 220px; height: 220px; border-radius: 50%;
-      border: 2px solid var(--line); position: relative;
-      background: var(--surface-2); display: grid; place-items: center;
+    .compass-box { display: flex; flex-direction: column; align-items: center; padding: 8px 0; }
+    .compass-stage {
+      width: 270px; height: 270px; position: relative;
+      display: grid; place-items: center; margin: 10px 0;
     }
-    .ring.aligned { border-color: var(--ok); box-shadow: 0 0 0 4px rgba(34,197,94,0.16); }
+    .compass-outer {
+      width: 260px; height: 260px; border-radius: 50%;
+      background: radial-gradient(circle, var(--surface-2) 0%, var(--bg) 78%);
+      border: 3px solid var(--line);
+      box-shadow: inset 0 0 32px rgba(0,0,0,0.45), 0 12px 28px rgba(0,0,0,0.28);
+      position: relative; transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .compass-outer.aligned {
+      border-color: var(--ok);
+      box-shadow: inset 0 0 28px rgba(34,197,94,0.22), 0 0 0 6px rgba(34,197,94,0.16);
+    }
     .dial { position: absolute; inset: 0; border-radius: 50%; transition: transform 0.12s linear; }
-    .north { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 800; color: #f87171; }
-    .needle {
-      position: absolute; bottom: 50%; left: 50%; width: 4px; height: 88px;
-      margin-left: -2px; transform-origin: bottom center;
-      background: linear-gradient(to top, transparent, var(--gold)); border-radius: 4px;
-      transition: transform 0.12s linear;
+    .cardinal {
+      position: absolute; font-size: 13px; font-weight: 800; color: var(--muted);
     }
-    .center-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--gold); z-index: 2; }
-    .badge {
-      margin-top: 12px; padding: 6px 12px; border-radius: 999px;
-      font-size: 12px; font-weight: 600; background: var(--surface-2); color: var(--muted);
+    .cardinal.n { top: 12px; left: 50%; transform: translateX(-50%); color: var(--danger); }
+    .cardinal.s { bottom: 12px; left: 50%; transform: translateX(-50%); }
+    .cardinal.e { right: 14px; top: 50%; transform: translateY(-50%); }
+    .cardinal.w { left: 14px; top: 50%; transform: translateY(-50%); }
+    .tick {
+      position: absolute; top: 0; left: 50%; width: 2px; height: 100%;
+      margin-left: -1px; transform-origin: center center; pointer-events: none;
     }
-    .badge.ok { background: rgba(34,197,94,0.16); color: var(--ok); }
-    /* Akordeon / Liste */
+    .tick::before {
+      content: ""; display: block; width: 2px; height: 7px; background: var(--line); margin: 0 auto;
+    }
+    .tick.major::before { height: 12px; background: var(--muted); }
+    .kaaba-pointer {
+      position: absolute; inset: 0; border-radius: 50%;
+      transition: transform 0.12s linear; pointer-events: none;
+    }
+    .kaaba-arrow {
+      position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .kaaba-icon {
+      font-size: 20px; filter: drop-shadow(0 2px 6px rgba(245,158,11,0.6));
+    }
+    .kaaba-stem {
+      width: 4px; height: 72px; border-radius: 4px;
+      background: linear-gradient(to bottom, var(--gold), rgba(245,158,11,0.1));
+    }
+    .center-hub {
+      position: absolute; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--gold); border: 3px solid var(--surface); z-index: 4;
+    }
+    .top-marker {
+      position: absolute; top: -4px; left: 50%; transform: translateX(-50%);
+      width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent;
+      border-top: 10px solid var(--accent); z-index: 5;
+    }
+    .qibla-metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin: 12px 0;
+    }
+    .q-metric {
+      background: var(--surface-2); border: 1px solid var(--line);
+      border-radius: 14px; padding: 10px 6px; text-align: center;
+    }
+    .q-metric b { display: block; font-size: 15px; font-weight: 800; }
+    .q-metric span { font-size: 11px; color: var(--muted); }
+    .status-badge {
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      background: var(--surface-2); color: var(--muted); margin-bottom: 12px;
+    }
+    .status-badge.ok { background: rgba(34,197,94,0.18); color: var(--ok); }
+
+    /* AKORDEON & ARAPÇA TİPOGRAFİ */
     .seg { display: flex; gap: 8px; margin-bottom: 10px; }
-    .seg .btn { flex: 1; padding: 9px; font-size: 13px; }
+    .seg .btn { flex: 1; padding: 10px; font-size: 13px; }
     .acc-item {
-      border: 1px solid var(--line); border-radius: 14px;
-      background: var(--surface); margin-bottom: 8px; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 16px;
+      background: var(--surface); margin-bottom: 10px; overflow: hidden;
     }
     .acc-head {
       width: 100%; background: transparent; border: none; color: var(--text);
-      padding: 13px 14px; display: flex; justify-content: space-between; align-items: center;
-      font-size: 14px; font-weight: 600; cursor: pointer; text-align: left;
+      padding: 15px 16px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 15px; font-weight: 700; cursor: pointer; text-align: left;
     }
-    .acc-body { display: none; padding: 0 14px 14px; border-top: 1px solid var(--line); }
+    .acc-body { display: none; padding: 4px 16px 16px; border-top: 1px solid var(--line); }
     .acc-item.open .acc-body { display: block; }
     .ar {
-      direction: rtl; text-align: right; font-size: 22px; line-height: 2.05;
-      margin: 10px 0; font-family: "Traditional Arabic", "Geeza Pro", "Amiri", serif;
+      font-family: "Amiri", "Traditional Arabic", "Geeza Pro", serif;
+      direction: rtl;
+      text-align: right;
+      font-size: 29px;
+      line-height: 2.25;
+      margin: 14px 0;
+      color: var(--text);
+      word-spacing: 2px;
     }
-    .hayrat { font-size: 14px; line-height: 1.7; color: var(--gold); margin: 8px 0; }
-    .tr { font-size: 13px; line-height: 1.65; color: var(--muted); margin: 6px 0; }
-    .audio-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-    .mini-btn {
-      padding: 7px 11px; border-radius: 10px; border: 1px solid var(--line);
-      background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;
+    .latin {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--gold);
+      margin: 10px 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
     }
+    .meaning {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+    .font-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px; font-size: 12px; color: var(--muted);
+    }
+    .font-btns { display: flex; gap: 6px; }
+    .font-btns button {
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      border-radius: 8px; padding: 4px 10px; font-weight: 700; cursor: pointer;
+    }
+    .ayah-block { border-bottom: 1px solid var(--line); padding: 10px 0; }
+    .ayah-block:last-child { border-bottom: none; }
+
+    /* ALT MENÜ */
     nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
       display: flex; justify-content: space-around;
       background: color-mix(in srgb, var(--surface) 92%, transparent);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--line);
-      padding: 8px 4px calc(10px + env(safe-area-inset-bottom));
+      padding: 8px 6px calc(10px + env(safe-area-inset-bottom));
     }
     .nav-btn {
       background: none; border: none; color: var(--muted);
-      font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 3px;
-      cursor: pointer; padding: 4px 10px;
+      font-size: 11px; font-weight: 600; display: flex; flex-direction: column;
+      align-items: center; gap: 3px; cursor: pointer; padding: 5px 12px; border-radius: 12px;
     }
-    .nav-btn.active { color: var(--accent); }
+    .nav-btn.active { color: var(--accent); background: var(--accent-glow); }
     .nav-btn span { font-size: 19px; }
   </style>
 </head>
@@ -169,10 +291,10 @@
   <header>
     <div>
       <h1>Ezan Vakti</h1>
-      <small id="locLabel">Bursa · Yükleniyor</small>
+      <small id="locLabel">Bursa · Yükleniyor...</small>
     </div>
     <div class="actions">
-      <button class="icon-btn" id="gpsBtn" title="Konum">📍</button>
+      <button class="icon-btn" id="gpsBtn" title="Konumumu Al">📍</button>
       <button class="icon-btn" id="themeBtn" title="Tema">🌓</button>
     </div>
   </header>
@@ -181,16 +303,17 @@
     <!-- VAKİTLER -->
     <section id="pane-vakitler" class="pane active">
       <div class="hero">
-        <div class="hero-meta">
-          <span id="nextTitle">Sonraki Vakit</span>
+        <div class="hero-top">
+          <span class="hero-pill" id="nextTitle">Sonraki Vakit</span>
           <span id="hijriLabel">--</span>
         </div>
         <div class="countdown" id="countdown">--:--:--</div>
-        <div class="hero-meta"><span id="gregLabel">--</span></div>
-        <div class="stats">
-          <span>Puan: <b id="pts">0</b></span>
-          <span>Seri: <b id="streak">0</b> gün</span>
-          <span>Bugün: <b id="doneCnt">0</b>/5</span>
+        <div class="hero-sub" id="gregLabel">--</div>
+        <div class="progress-wrap"><div class="progress-fill" id="vakitProgress"></div></div>
+        <div class="stats-grid">
+          <div class="stat-box"><b id="pts">0</b><span>Toplam Puan</span></div>
+          <div class="stat-box"><b id="streak">0</b><span>Günlük Seri</span></div>
+          <div class="stat-box"><b id="doneCnt">0/5</b><span>Bugün</span></div>
         </div>
       </div>
 
@@ -209,41 +332,67 @@
         </select>
         <button class="btn primary" id="refreshBtn">Yenile</button>
       </div>
-      <div id="vakitList"></div>
+      <div class="vakit-grid" id="vakitList"></div>
     </section>
 
     <!-- KIBLE -->
     <section id="pane-kible" class="pane">
       <div class="card compass-box">
-        <div class="ring" id="ring">
-          <div class="dial" id="dial"><div class="north">K</div></div>
-          <div class="needle" id="needle"></div>
-          <div class="center-dot"></div>
+        <div class="status-badge" id="qBadge">Sensörü başlatıp telefonu yatay tutun</div>
+        <div class="compass-stage">
+          <div class="top-marker"></div>
+          <div class="compass-outer" id="compassOuter">
+            <div class="dial" id="dial">
+              <div class="cardinal n">K</div>
+              <div class="cardinal e">D</div>
+              <div class="cardinal s">G</div>
+              <div class="cardinal w">B</div>
+            </div>
+            <div class="kaaba-pointer" id="kaabaPointer">
+              <div class="kaaba-arrow">
+                <div class="kaaba-icon">🕋</div>
+                <div class="kaaba-stem"></div>
+              </div>
+            </div>
+          </div>
+          <div class="center-hub"></div>
         </div>
-        <div style="margin-top:14px; font-size:20px; font-weight:800;" id="qDeg">--°</div>
-        <div class="muted-tag" id="qDist">Kâbe mesafesi hesaplanıyor...</div>
-        <div class="badge" id="qBadge">Sensör bekleniyor</div>
-        <div class="audio-row" style="margin-top:14px;">
-          <button class="btn primary" id="sensorBtn">Pusula Sensörünü Başlat</button>
-          <button class="btn" id="simBtn">0° Sabit Test</button>
+
+        <div class="qibla-metrics">
+          <div class="q-metric"><b id="qDeg">--°</b><span>Kıble Açısı</span></div>
+          <div class="q-metric"><b id="qHeading">--°</b><span>Cihaz Yönü</span></div>
+          <div class="q-metric"><b id="qDist">-- km</b><span>Kâbe Mesafe</span></div>
+        </div>
+
+        <div class="toolbar" style="width:100%; margin:4px 0 0;">
+          <button class="btn primary" id="sensorBtn" style="flex:1;">Pusula Sensörünü Başlat</button>
+          <button class="btn" id="simBtn">Sıfırla</button>
         </div>
       </div>
     </section>
 
-    <!-- SURE & DUA -->
+    <!-- SURE & NAMAZ İÇİ DUALAR -->
     <section id="pane-sure" class="pane">
       <div class="seg">
         <button class="btn active" id="segSure">Namaz Sureleri</button>
         <button class="btn" id="segIc">Namaz İçi Dualar</button>
       </div>
       <div class="toolbar">
-        <input type="search" id="searchInput" placeholder="Sure veya dua ara (örn. Tahiyyat, Rabbena, Yasin)..." />
+        <input type="search" id="searchInput" placeholder="Sure veya dua ara (örn. Fil, Tahiyyat, Yasin)..." />
+      </div>
+      <div class="font-bar">
+        <span>Arapça Yazı Boyutu</span>
+        <div class="font-btns">
+          <button type="button" id="fontDown">A-</button>
+          <button type="button" id="fontReset">Normal</button>
+          <button type="button" id="fontUp">A+</button>
+        </div>
       </div>
       <div id="sureAccordion"></div>
     </section>
 
-    <!-- NAMAZ DÜZENİ & SONRASI -->
-    <section id="pane-akıs" class="pane">
+    <!-- KÂMET, TESBİHAT & NAMAZ SONRASI -->
+    <section id="pane-akis" class="pane">
       <div class="toolbar">
         <button class="btn active" data-flow="kamet">Öncesi & Kâmet</button>
         <button class="btn" data-flow="tesbih">Tam Tesbihat</button>
@@ -257,7 +406,7 @@
     <button class="nav-btn active" data-pane="vakitler"><span>🕌</span>Vakitler</button>
     <button class="nav-btn" data-pane="kible"><span>🧭</span>Kıble</button>
     <button class="nav-btn" data-pane="sure"><span>📖</span>Sure & Dua</button>
-    <button class="nav-btn" data-pane="akıs"><span>🤲</span>Kâmet & Tesbih</button>
+    <button class="nav-btn" data-pane="akis"><span>🤲</span>Kâmet & Tesbih</button>
   </nav>
 
   <script>
@@ -267,57 +416,209 @@
       Trabzon: [41.0027, 39.7168], Samsun: [41.2867, 36.3300], Gaziantep: [37.0662, 37.3833],
       Diyarbakir: [37.9144, 40.2306]
     };
+
     const PRAYERS = [
-      ["Fajr", "Sabah", true],
-      ["Sunrise", "Güneş", false],
-      ["Dhuhr", "Öğle", true],
-      ["Asr", "İkindi", true],
-      ["Maghrib", "Akşam", true],
-      ["Isha", "Yatsı", true]
+      ["Fajr", "Sabah (İmsak)", "Farz öncesi sünnet 2 rekât", true],
+      ["Sunrise", "Güneş", "Kerahet / Güneş doğuşu", false],
+      ["Dhuhr", "Öğle", "4 sünnet · 4 farz · 2 son sünnet", true],
+      ["Asr", "İkindi", "4 sünnet · 4 farz", true],
+      ["Maghrib", "Akşam", "3 farz · 2 sünnet", true],
+      ["Isha", "Yatsı", "4 sünnet · 4 farz · 2 sünnet · 3 vitir", true]
     ];
 
     const SURE_LIST = [
-      { title: "Fâtiha Sûresi", ar: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ ﴿١﴾ اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَم۪ينَۙ ﴿٢﴾ اَلرَّحْمٰنِ الرَّح۪يمِۙ ﴿٣﴾ مَالِكِ يَوْمِ الدّ۪ينِۜ ﴿٤﴾ اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَع۪ينُۜ ﴿٥﴾ اِهْدِنَا الصِّرَاطَ الْمُسْتَق۪يمَۙ ﴿٦﴾ صِرَاطَ الَّذ۪ينَ اَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّٓالّ۪ينَ ﴿٧﴾", h: "El-ham-dü lil-lâ-hi rab-bil â-le-mîn · Er-rah-mâ-nir-ra-hîm · Mâ-li-ki yev-mid-dîn · İy-yâ-ke na'-bü-dü ve iy-yâ-ke nes-ta-în · İh-di-nas sı-râ-tal müs-te-kîm · Sı-râ-tal-le-zî-ne en-'am-te a-ley-him ğay-ril mağ-dû-bi a-ley-him ve led-dâl-lîn.", m: "Hamd âlemlerin Rabbi Allah'a mahsustur. Bizi dosdoğru yola ilet." },
-      { title: "Fîl Sûresi", ar: "اَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِاَصْحَابِ الْف۪يلِۜ", h: "E-lem te-ra key-fe fe-a-le rab-bü-ke bi-as-hâ-bil fîl · E-lem yec-'al key-de-hüm fî tad-lîl · Ve er-se-le a-ley-him tay-ran e-bâ-bîl.", m: "Rabbinin fil sahiplerine neler ettiğini görmedin mi?" },
-      { title: "Kureyş Sûresi", ar: "لِا۪يلَافِ قُرَيْشٍۙ ا۪يلَافِهِمْ رِحْلَةَ الشِّتَٓاءِ وَالصَّيْفِۚ", h: "Li-î-lâ-fi ku-rayş · Î-lâ-fi-him rıh-le-teş-şi-tâ-i ves-sayf · Fel-ya'-bü-dû rab-be hâ-zel-beyt.", m: "Kureyş'e imkân sağlandığı için Beyt'in Rabbine kulluk etsinler." },
-      { title: "Mâûn Sûresi", ar: "اَرَاَيْتَ الَّذ۪ي يُكَذِّبُ بِالدّ۪ينِۜ", h: "E-ra-ey-tel-le-zî yü-kez-zi-bü bid-dîn · Fe-zâ-li-kel-le-zî ye-dü'-ul ye-tîm.", m: "Dini yalanlayanı gördün mü?" },
-      { title: "Kevser Sûresi", ar: "اِنَّٓا اَعْطَيْنَاكَ الْكَوْثَرَۜ فَصَلِّ لِرَبِّكَ وَانْحَرْۜ", h: "İn-nâ a'-tay-nâ-kel kev-ser · Fe-sal-li li-rab-bi-ke ven-har · İn-ne şâ-ni-e-ke hü-vel eb-ter.", m: "Şüphesiz biz sana Kevser'i verdik; Rabbin için namaz kıl." },
-      { title: "Kâfirûn Sûresi", ar: "قُلْ يَٓا اَيُّهَا الْكَافِرُونَۙ", h: "Kul yâ ey-yü-hel kâ-fi-rûn · Le-küm dî-nü-küm ve li-ye dîn.", m: "Sizin dininiz size, benim dinim banadır." },
-      { title: "Nasr Sûresi", ar: "اِذَا جَٓاءَ نَصْرُ اللّٰهِ وَالْفَتْحُۙ", h: "İ-zâ câ-e nas-rul-lâ-hi vel feth · Fe-seb-bih bi-ham-di rab-bi-ke ves-tağ-firh.", m: "Allah'ın yardımı ve fetih geldiğinde Rabbini hamd ile tesbih et." },
-      { title: "Tebbet Sûresi", ar: "تَبَّتْ يَدَٓا اَب۪ي لَهَبٍ وَتَبَّۜ", h: "Teb-bet ye-dâ e-bî le-he-bin ve tebb.", m: "Ebu Leheb'in iki eli kurusun." },
-      { title: "İhlâs Sûresi", ar: "قُلْ هُوَ اللّٰهُ اَحَدٌۚ اَللّٰهُ الصَّمَدُۚ", h: "Kul hü-vel-lâ-hü e-had · Al-lâ-hüs-sa-med · Lem ye-lid ve lem yû-led · Ve lem ye-kün le-hû kü-fü-ven e-had.", m: "De ki: O Allah tektir, Samed'dir." },
-      { title: "Felâk Sûresi", ar: "قُلْ اَعُوذُ بِرَبِّ الْفَلَقِۙ", h: "Kul e-û-zü bi-rab-bil fe-lak · Min şer-ri mâ ha-lak.", m: "Sabahın Rabbine sığınırım." },
-      { title: "Nâs Sûresi", ar: "قُلْ اَعُوذُ بِرَبِّ النَّاسِۙ", h: "Kul e-û-zü bi-rab-bin nâs · Me-li-kin nâs · İ-lâ-hin nâs.", m: "İnsanların Rabbine sığınırım." },
-      { title: "Yâsîn-i Şerîf (Tam — API)", apiSurah: 36, h: "83 ayetlik tam metin AlQuran Cloud API üzerinden yüklenir.", m: "Kur'an-ı Kerîm 36. Sûre." }
+      {
+        title: "Fâtiha Sûresi",
+        ar: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ ﴿١﴾ اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَم۪ينَۙ ﴿٢﴾ اَلرَّحْمٰنِ الرَّح۪يمِۙ ﴿٣﴾ مَالِكِ يَوْمِ الدّ۪ينِۜ ﴿٤﴾ اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَع۪ينُۜ ﴿٥﴾ اِهْدِنَا الصِّرَاطَ الْمُسْتَق۪يمَۙ ﴿٦﴾ صِرَاطَ الَّذ۪ينَ اَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّٓالّ۪ينَ ﴿٧﴾",
+        latin: "Elhamdü lillâhi rabbil âlemîn. Errahmânirrahîm. Mâliki yevmiddîn. İyyâke na'büdü ve iyyâke nestaîn. İhdinas sırâtal müstekîm. Sırâtallezîne en'amte aleyhim ğayril mağdûbi aleyhim ve leddâllîn.",
+        m: "Rahmân ve Rahîm olan Allah'ın adıyla. Hamd, âlemlerin Rabbi, Rahmân, Rahîm, hesap ve ceza gününün sahibi Allah'a mahsustur. Yalnız sana kulluk eder ve yalnız senden yardım dileriz. Bizi doğru yola, kendilerine nimet verdiklerinin yoluna ilet; gazaba uğrayanların ve sapıtanlarınkine değil."
+      },
+      {
+        title: "Fîl Sûresi",
+        ar: "اَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِاَصْحَابِ الْف۪يلِۜ ﴿١﴾ اَلَمْ يَجْعَلْ كَيْدَهُمْ ف۪ي تَضْل۪يلٍۙ ﴿٢﴾ وَاَرْسَلَ عَلَيْهِمْ طَيْراً اَبَاب۪يلَۙ ﴿٣﴾ تَرْم۪يهِمْ بِحِجَارَةٍ مِنْ سِجّ۪يلٍۙ ﴿٤﴾ فَجَعَلَهُمْ كَعَصْفٍ مَاْكُولٍ ﴿٥﴾",
+        latin: "Elem tera keyfe feale rabbüke bi-ashâbil fîl. Elem yec'al keydehüm fî tadlîl. Ve ersele aleyhim tayran ebâbîl. Termîhim bi-hicâratin min siccîl. Fecealehüm ke-asfin me'kûl.",
+        m: "Rabbinin fil sahiplerine neler ettiğini görmedin mi? Onların tuzaklarını boşa çıkarmadı mı? Üzerlerine sürü sürü kuşlar gönderdi. Onlara balçıktan pişirilmiş taşlar atıyorlardı. Böylece onları yenilmiş ekin yaprağı gibi kıldı."
+      },
+      {
+        title: "Kureyş Sûresi",
+        ar: "لِا۪يلَافِ قُرَيْشٍۙ ﴿١﴾ ا۪يلَافِهِمْ رِحْلَةَ الشِّتَٓاءِ وَالصَّيْفِۚ ﴿٢﴾ فَلْيَعْبُدُوا رَبَّ هٰذَا الْبَيْتِۙ ﴿٣﴾ اَلَّذ۪ٓي اَطْعَمَهُمْ مِنْ جُوعٍ وَاٰمَنَهُمْ مِنْ خَوْفٍ ﴿٤﴾",
+        latin: "Li-îlâfi kurayş. Îlâfihim rıhleteş-şitâi ves-sayf. Felya'büdû rabbe hâzel-beyt. Ellezî et'amehüm min cûın ve âmenehüm min havf.",
+        m: "Kureyş'e imkân sağlandığı için, kış ve yaz yolculuklarında onları alıştırıp esen kıldığı için, kendilerini açlıktan doyuran ve korkudan emin kılan bu Beyt'in (Kâbe'nin) Rabbine kulluk etsinler."
+      },
+      {
+        title: "Mâûn Sûresi",
+        ar: "اَرَاَيْتَ الَّذ۪ي يُكَذِّبُ بِالدّ۪ينِۜ ﴿١﴾ فَذٰلِكَ الَّذ۪ي يَدُعُّ الْيَت۪يمَۙ ﴿٢﴾ وَلَا يَحُضُّ عَلٰى طَعَامِ الْمِسْك۪ينِۜ ﴿٣﴾ فَوَيْلٌ لِلْمُصَلّ۪ينَۙ ﴿٤﴾ اَلَّذ۪ينَ هُمْ عَنْ صَلَاتِهِمْ سَاهُونَۙ ﴿٥﴾ اَلَّذ۪ينَ هُمْ يُرَٓاؤُ۫نَۙ ﴿٦﴾ وَيَمْنَعُونَ الْمَاعُونَ ﴿٧﴾",
+        latin: "Eraeytellezî yükezzibü bid-dîn. Fezâlikellezî yedu'ul yetîm. Ve lâ yehuddu alâ taâmil miskîn. Feveylül lil musallîn. Ellezîne hüm an salâtihim sâhûn. Ellezîne hüm yürâûn. Ve yemneûnel mâûn.",
+        m: "Dini yalanlayanı gördün mü? İşte o, yetimi itip kakar; yoksulu doyurmaya teşvik etmez. Yazıklar olsun o namaz kılanlara ki, onlar namazlarından gafildirler, gösteriş yaparlar ve en ufak bir yardıma bile engel olurlar."
+      },
+      {
+        title: "Kevser Sûresi",
+        ar: "اِنَّٓا اَعْطَيْنَاكَ الْكَوْثَرَۜ ﴿١﴾ فَصَلِّ لِرَبِّكَ وَانْحَرْۜ ﴿٢﴾ اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ ﴿٣﴾",
+        latin: "İnnâ a'taynâkel kevser. Fesalli lirabbike venhar. İnne şânieke hüvel ebter.",
+        m: "Şüphesiz biz sana Kevser'i verdik. O hâlde Rabbin için namaz kıl ve kurban kes. Doğrusu sana buğzeden, soyu kesik olanın ta kendisidir."
+      },
+      {
+        title: "Kâfirûn Sûresi",
+        ar: "قُلْ يَٓا اَيُّهَا الْكَافِرُونَۙ ﴿١﴾ لَٓا اَعْبُدُ مَا تَعْبُدُونَۙ ﴿٢﴾ وَلَٓا اَنْتُمْ عَابِدُونَ مَٓا اَعْبُدُۚ ﴿٣﴾ وَلَٓا اَنَا عَابِدٌ مَا عَبَدْتُمْۙ ﴿٤﴾ وَلَٓا اَنْتُمْ عَابِدُونَ مَٓا اَعْبُدُۜ ﴿٥﴾ لَكُمْ د۪ينُكُمْ وَلِيَ د۪ينِ ﴿٦﴾",
+        latin: "Kul yâ eyyühel kâfirûn. Lâ a'büdü mâ ta'büdûn. Ve lâ entüm âbidûne mâ a'büd. Ve lâ ene âbidün mâ abedtüm. Ve lâ entüm âbidûne mâ a'büd. Leküm dînüküm veliye dîn.",
+        m: "De ki: Ey kâfirler! Ben sizin taptıklarınıza tapmam. Siz de benim taptığıma tapacak değilsiniz. Ben de sizin taptıklarınıza tapacak değilim. Siz de benim taptığıma tapacak değilsiniz. Sizin dininiz size, benim dinim banadır."
+      },
+      {
+        title: "Nasr Sûresi",
+        ar: "اِذَا جَٓاءَ نَصْرُ اللّٰهِ وَالْفَتْحُۙ ﴿١﴾ وَرَاَيْتَ النَّاسَ يَدْخُلُونَ ف۪ي د۪ينِ اللّٰهِ اَفْوَاجاًۙ ﴿٢﴾ فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُۜ اِنَّهُ كَانَ تَوَّاباً ﴿٣﴾",
+        latin: "İzâ câe nasrullâhi vel feth. Ve raeyten nâse yedhulûne fî dînillâhi efvâcâ. Fesebbih bihamdi rabbike vestağfirh. İnnehû kâne tevvâbâ.",
+        m: "Allah'ın yardımı ve fetih geldiğinde ve insanların bölük bölük Allah'ın dinine girdiklerini gördüğünde, Rabbine hamd ederek O'nu tesbih et ve O'ndan bağışlanma dile. Çünkü O, tövbeleri çok kabul edendir."
+      },
+      {
+        title: "Tebbet Sûresi",
+        ar: "تَبَّتْ يَدَٓا اَب۪ي لَهَبٍ وَتَبَّۜ ﴿١﴾ مَٓا اَغْنٰى عَنْهُ مَالُهُ وَمَا كَسَبَۜ ﴿٢﴾ سَيَصْلٰى نَاراً ذَاتَ لَهَبٍۚ ﴿٣﴾ وَامْرَاَتُهُۜ حَمَّالَةَ الْحَطَبِۚ ﴿٤﴾ ف۪ي ج۪يدِهَا حَبْلٌ مِنْ مَسَدٍ ﴿٥﴾",
+        latin: "Tebbet yedâ ebî lehebin ve tebb. Mâ ağnâ anhü mâlühû ve mâ keseb. Seyaslâ nâran zâte leheb. Vemraetühû hammâletel hatab. Fî cîdihâ hablün min mesed.",
+        m: "Ebu Leheb'in iki eli kurusun! Kurudu da. Malı ve kazandıkları ona fayda vermedi. O, alevli bir ateşe girecektir. Odun taşıyıcısı olan karısı da boynunda bükülmüş hurma lifinden bir ip olduğu hâlde ateşe girecektir."
+      },
+      {
+        title: "İhlâs Sûresi",
+        ar: "قُلْ هُوَ اللّٰهُ اَحَدٌۚ ﴿١﴾ اَللّٰهُ الصَّمَدُۚ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْۙ ﴿٣﴾ وَلَمْ يَكُنْ لَهُ كُفُواً اَحَدٌ ﴿٤﴾",
+        latin: "Kul hüvallâhü ehad. Allâhüssamed. Lem yelid ve lem yûled. Ve lem yekün lehû küfüven ehad.",
+        m: "De ki: O Allah tektir. Allah Samed'dir. Doğurmamış ve doğurulmamıştır. Hiçbir şey O'na denk değildir."
+      },
+      {
+        title: "Felâk Sûresi",
+        ar: "قُلْ اَعُوذُ بِرَبِّ الْفَلَقِۙ ﴿١﴾ مِنْ شَرِّ مَا خَلَقَۙ ﴿٢﴾ وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَۙ ﴿٣﴾ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِۙ ﴿٤﴾ وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ ﴿٥﴾",
+        latin: "Kul eûzü birabbil felak. Min şerri mâ halak. Ve min şerri ğâsikın izâ vekab. Ve min şerrin neffâsâti fil ukad. Ve min şerri hâsidin izâ hased.",
+        m: "De ki: Yarattığı şeylerin şerrinden, karanlığı çöktüğü zaman gecenin şerrinden, düğümlere üfleyenlerin şerrinden ve haset ettiği zaman hasetçinin şerrinden sabahın Rabbine sığınırım."
+      },
+      {
+        title: "Nâs Sûresi",
+        ar: "قُلْ اَعُوذُ بِرَبِّ النَّاسِۙ ﴿١﴾ مَلِكِ النَّاسِۙ ﴿٢﴾ اِلٰهِ النَّاسِۙ ﴿٣﴾ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِۖ ﴿٤﴾ اَلَّذ۪ي يُوَسْوِسُ ف۪ي صُدُورِ النَّاسِۙ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾",
+        latin: "Kul eûzü birabbin nâs. Melikin nâs. İlâhin nâs. Min şerril vesvâsil hannâs. Ellezî yüvesvisü fî sudûrin nâs. Minel cinneti ven nâs.",
+        m: "De ki: İnsanların kalplerine vesvese veren sinsi vesvesecinin şerrinden, gerek cinlerden gerek insanlardan olsun, insanların Rabbine, Melik'ine ve İlâh'ına sığınırım."
+      },
+      {
+        title: "Yâsîn-i Şerîf (Tam — 83 Ayet)",
+        apiSurah: 36,
+        ar: "",
+        latin: "83 ayetin tamamı Arapça, okunuş ve Diyanet meali ile aşağıda yüklenir.",
+        m: "Kur'an-ı Kerîm 36. Sûre."
+      }
     ];
 
     const IC_DUA_LIST = [
-      { title: "Sübhâneke", ar: "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَا إِلٰهَ غَيْرُكَ", h: "Süb-hâ-ne-kel-lâ-hüm-me ve bi-ham-dik · Ve te-bâ-re-kes-mük · Ve te-â-lâ ced-dük · Ve lâ i-lâ-he ğay-rük.", m: "Allah'ım! Seni hamdinle tesbih ederim." },
-      { title: "Rükû & Secde Tesbihleri", ar: "سُبْحَانَ رَبِّيَ الْعَظ۪يمِ ﴿٣﴾ • سُبْحَانَ رَبِّيَ الْاَعْلٰى ﴿٣﴾", h: "Rükû: Süb-hâ-ne rab-bi-yel a-zîm (3x) · Kalkarken: Se-mi-al-lâ-hü li-men ha-mi-deh · Rab-be-nâ ve le-kel hamd · Secde: Süb-hâ-ne rab-bi-yel a'-lâ (3x).", m: "Rükû ve secde tesbihatları." },
-      { title: "Ettehiyyâtü (Tahiyyât)", ar: "اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ...", h: "Et-te-hiy-yâ-tü lil-lâ-hi ves-sa-la-vâ-tü vet-tay-yi-bât · Es-se-lâ-mü a-ley-ke ey-yü-hen-ne-biyyü...", m: "Oturuşta okunan tahiyyat duası." },
-      { title: "Allâhümme Salli", ar: "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى اٰلِ مُحَمَّدٍ...", h: "Al-lâ-hüm-me sal-li a-lâ Mû-ham-me-din ve a-lâ â-li Mû-ham-med · Ke-mâ sal-ley-te a-lâ İb-râ-hîm.", m: "Peygamber Efendimize salavat." },
-      { title: "Allâhümme Bârik", ar: "اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَعَلٰى اٰلِ مُحَمَّدٍ...", h: "Al-lâ-hüm-me bâ-rik a-lâ Mû-ham-me-din ve a-lâ â-li Mû-ham-med · Ke-mâ bâ-rek-te a-lâ İb-râ-hîm.", m: "Bereket salavatı." },
-      { title: "Rabbenâ Duaları", ar: "رَبَّنَٓا اٰتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْاٰخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", h: "Rab-be-nâ â-ti-nâ fid-dün-yâ ha-se-ne-ten ve fil-â-hi-ra-ti ha-se-ne-ten ve kı-nâ a-zâ-ben-nâr · Rab-be-nağ-fir-lî ve li-vâ-li-dey-ye.", m: "Dünya ve ahiret iyiliği ile mağfiret duası." },
-      { title: "Kunût Duaları (1–2)", ar: "اَللّٰهُمَّ اِنَّا نَسْتَع۪ينُكَ وَنَسْتَغْفِرُكَ...", h: "Al-lâ-hüm-me in-nâ nes-ta-î-nü-ke ve nes-tağ-fi-rük · Al-lâ-hüm-me iy-yâ-ke na'-bü-dü ve le-ke nü-sal-lî.", m: "Vitir namazında okunan kunut duaları." },
-      { title: "Âyetel Kürsî", ar: "اَللّٰهُ لَٓا اِلٰهَ اِلَّا هُوَۚ اَلْحَيُّ الْقَيُّومُۚ", h: "Al-lâ-hü lâ i-lâ-he il-lâ hü-vel hay-yül kay-yûm · Lâ te'-hü-zü-hû si-ne-tün ve lâ nevm.", m: "Bakara 255." }
+      {
+        title: "Sübhâneke",
+        ar: "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالٰى جَدُّكَ (وَجَلَّ ثَنَاؤُكَ) وَلَا إِلٰهَ غَيْرُكَ",
+        latin: "Sübhânekellâhümme ve bihamdik, ve tebârekesmük, ve teâlâ ceddük, (ve celle senâük*) ve lâ ilâhe ğayrük.",
+        m: "Allah'ım! Sen eksik sıfatlardan pak ve uzaksın. Seni daima böyle tenzih eder ve överim. Senin adın mübarektir. Varlığın her şeyden üstündür. (*Cenaze namazında 've celle senâük' eklenir.) Senden başka ilah yoktur."
+      },
+      {
+        title: "Ettehiyyâtü (Tahiyyât)",
+        ar: "اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِح۪ينَ اَشْهَدُ اَنْ لَٓا اِلٰهَ اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّداً عَبْدُهُ وَرَسُولُهُ",
+        latin: "Ettehiyyâtü lillâhi ves-salavâtü vet-tayyibât. Esselâmü aleyke eyyühen-nebiyyü ve rahmetullâhi ve berakâtüh. Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn. Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve rasûlüh.",
+        m: "Her türlü hürmet, salavat ve bütün iyilikler Allah'adır. Ey Peygamber! Allah'ın selamı, rahmeti ve bereketi senin üzerine olsun. Selam bize ve Allah'ın salih kullarının üzerine olsun. Şahitlik ederim ki Allah'tan başka ilah yoktur ve yine şahitlik ederim ki Muhammed O'nun kulu ve elçisidir."
+      },
+      {
+        title: "Allâhümme Salli",
+        ar: "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى اٰلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلٰى اِبْرَاه۪يمَ وَعَلٰى اٰلِ اِبْرَاه۪يمَ اِنَّكَ حَم۪يدٌ مَج۪يدٌ",
+        latin: "Allâhümme salli alâ Muhammedin ve alâ âli Muhammed. Kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm. İnneke hamîdün mecîd.",
+        m: "Allah'ım! Hz. İbrahim'e ve ailesine rahmet ettiğin gibi, Hz. Muhammed'e ve ailesine de rahmet eyle. Şüphesiz Sen övülmeye layıksın, şanın yücedir."
+      },
+      {
+        title: "Allâhümme Bârik",
+        ar: "اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَعَلٰى اٰلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلٰى اِبْرَاه۪يمَ وَعَلٰى اٰلِ اِبْرَاه۪يمَ اِنَّكَ حَم۪يدٌ مَج۪يدٌ",
+        latin: "Allâhümme bârik alâ Muhammedin ve alâ âli Muhammed. Kemâ bârekte alâ İbrâhîme ve alâ âli İbrâhîm. İnneke hamîdün mecîd.",
+        m: "Allah'ım! Hz. İbrahim'i ve ailesini mübarek kıldığın gibi, Hz. Muhammed'i ve ailesini de mübarek kıl. Şüphesiz Sen övülmeye layıksın, şanın yücedir."
+      },
+      {
+        title: "Rabbenâ Duaları",
+        ar: "رَبَّنَٓا اٰتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْاٰخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ ﴿١﴾ رَبَّنَا اغْفِرْ ل۪ي وَلِوَالِدَيَّ وَلِلْمُؤْمِن۪ينَ يَوْمَ يَقُومُ الْحِسَابُ ﴿٢﴾",
+        latin: "Rabbenâ âtinâ fid-dünyâ haseneten ve fil-âhirati haseneten ve kınâ azâben-nâr. • Rabbenağfirlî ve li-vâlideyye ve lil-mü'minîne yevme yekûmül hisâb.",
+        m: "Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru. • Rabbimiz! Hesap görüleceği gün beni, anne-babamı ve bütün müminleri bağışla."
+      },
+      {
+        title: "Rükû & Secde Tesbihleri",
+        ar: "رُكُوع: سُبْحَانَ رَبِّيَ الْعَظ۪يمِ ﴿٣﴾ • سَجْدَة: سُبْحَانَ رَبِّيَ الْاَعْلٰى ﴿٣﴾ • قَوْمَة: سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ، رَبَّنَا وَلَكَ الْحَمْدُ",
+        latin: "Rükû: Sübhâne rabbiyel azîm (3 kez). • Rükûdan kalkarken: Semiallâhü limen hamideh; ayakta: Rabbenâ ve lekel hamd. • Secde: Sübhâne rabbiyel a'lâ (3 kez).",
+        m: "Rükû: Yüce olan Rabbim her türlü eksiklikten uzaktır. • Rükûdan doğrulurken: Allah kendisine hamd edeni işitir. Rabbimiz, hamd Sana mahsustur. • Secde: En yüce olan Rabbim her türlü eksiklikten uzaktır."
+      },
+      {
+        title: "Kunût Duaları (1–2)",
+        ar: "اَللّٰهُمَّ اِنَّا نَسْتَع۪ينُكَ وَنَسْتَغْفِرُكَ وَنَسْتَهْد۪يكَ وَنُؤْمِنُ بِكَ وَنَتُوبُ اِلَيْكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْن۪ي عَلَيْكَ الْخَيْرَ كُلَّهُ نَشْكُرُكَ وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ ۝ اَللّٰهُمَّ اِيَّاكَ نَعْبُدُ وَلَكَ نُصَلّ۪ي وَنَسْجُدُ وَاِلَيْكَ نَسْعٰى وَنَحْفِدُ نَرْجُو رَحْمَتَكَ وَنَخْشٰى عَذَابَكَ اِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ",
+        latin: "Allâhümme innâ nesteînüke ve nestağfirüke ve nestehdîk. Ve nü'minü bike ve netûbü ileyk. Ve netevekkelü aleyke ve nüsnî aleykel hayra küllehû neşkürüke ve lâ nekfürük. Ve nahleu ve netrükü men yefcüruk. • Allâhümme iyyâke na'büdü ve leke nüsallî ve nescüd. Ve ileyke nes'â ve nahfid. Nercû rahmeteke ve nahşâ azâbek. İnne azâbeke bilküffâri mülhık.",
+        m: "Allah'ım! Senden yardım, bağışlanma ve hidayet dileriz. Sana inanır, tövbe eder ve güveniriz. Seni hayırla över, şükrederiz. • Allah'ım! Yalnız Sana kulluk eder, yalnız Senin için namaz kılar ve secde ederiz. Rahmetini umar, azabından korkarız."
+      },
+      {
+        title: "Âyetel Kürsî",
+        ar: "اَللّٰهُ لَٓا اِلٰهَ اِلَّا هُوَۚ اَلْحَيُّ الْقَيُّومُۚ لَا تَاْخُذُهُ سِنَةٌ وَلَا نَوْمٌۜ لَهُ مَا فِي السَّمٰوَاتِ وَمَا فِي الْاَرْضِۜ مَنْ ذَا الَّذ۪ي يَشْفَعُ عِنْدَهُٓ اِلَّا بِاِذْنِهِۜ يَعْلَمُ مَا بَيْنَ اَيْد۪يهِمْ وَمَا خَلْفَهُمْۚ وَلَا يُح۪يطُونَ بِشَيْءٍ مِنْ عِلْمِهِٓ اِلَّا بِمَا شَٓاءَۚ وَسِعَ كُرْسِيُّهُ السَّمٰوَاتِ وَالْاَرْضَۚ وَلَا يَؤُ۫دُهُ حِفْظُهُمَاۚ وَهُوَ الْعَلِيُّ الْعَظ۪يمُ",
+        latin: "Allâhü lâ ilâhe illâ hüvel hayyül kayyûm. Lâ te'huzühû sinetün ve lâ nevm. Lehû mâ fis-semâvâti ve mâ fil-ard. Men zellezî yeşfeu indehû illâ bi-iznih. Ya'lemü mâ beyne eydîhim ve mâ halfehüm. Ve lâ yühîtûne bi-şey'in min ilmihî illâ bimâ şâe. Vesia kürsiyyühüs-semâvâti vel-ard. Ve lâ yeûdühû hıfzuhümâ. Ve hüvel aliyyül azîm.",
+        m: "Allah, kendisinden başka hiçbir ilah olmayandır. Diridir, kayyumdur. O'nu ne uyuklama tutar ne de uyku. Göklerde ve yerde ne varsa O'nundur. O'nun izni olmadan katında kim şefaat edebilir? O, kullarının yaptıklarını ve yapacaklarını bilir. O'nun kürsüsü gökleri ve yeri kuşatmıştır."
+      }
     ];
 
     const FLOW_DATA = {
       kamet: [
-        { title: "1. Namaz Öncesi Hazırlık & Niyet", ar: "نَوَيْتُ اَنْ اُصَلِّيَ لِلّٰهِ تَعَالٰى", h: "Abdest, setr-i avret, kıble ve vakit tamamlandıktan sonra ilgili namazın farzına/sünnetine kalben niyet edilir.", m: "Namaza başlangıç adımı." },
-        { title: "2. Tam Kâmet (Farzdan Önce)", ar: "اَللّٰهُ اَكْبَرُ اَللّٰهُ اَكْبَرُ ... قَدْ قَامَتِ الصَّلٰوةُ ... لَٓا اِلٰهَ اِلَّا اللّٰهُ", h: "Al-lâ-hü ek-ber (4x) · Eş-he-dü en lâ i-lâ-he il-lel-lâh (2x) · Eş-he-dü en-ne Mû-ham-me-den ra-sû-lül-lâh (2x) · Hay-ye a-les-sa-lâh (2x) · Hay-ye a-lel-fe-lâh (2x) · Kad kâ-me-tis-sa-lâh (2x) · Al-lâ-hü ek-ber (2x) · Lâ i-lâ-he il-lel-lâh (1x).", m: "Erkekler için farz namazdan önce okunan tam kâmet." },
-        { title: "3. İftitah Tekbiri & Farz", ar: "اَللّٰهُ اَكْبَرُ", h: "Al-lâ-hü ek-ber · Sübhâneke → Fâtiha → Zamm-ı Sûre → Rükû → Secde → Ka'de-i Ahîre (Tahiyyat, Salli, Barik, Rabbena) → Selam.", m: "Farz namazın temel akışı." }
+        {
+          title: "1. Namaz Öncesi Hazırlık & Niyet",
+          ar: "نَوَيْتُ اَنْ اُصَلِّيَ لِلّٰهِ تَعَالٰى",
+          latin: "Abdest, kıble ve vakit şartları tamamlandıktan sonra ilgili namazın sünnetine veya farzına niyet edilir (Örn: 'Niyet ettim Allah rızası için bugünkü öğle namazının farzını kılmaya').",
+          m: "Namazın başlangıç hazırlığı."
+        },
+        {
+          title: "2. Tam Kâmet (Farz Namazdan Önce)",
+          ar: "اَللّٰهُ اَكْبَرُ اَللّٰهُ اَكْبَرُ ۝ اَللّٰهُ اَكْبَرُ اَللّٰهُ اَكْبَرُ ۝ اَشْهَدُ اَنْ لَٓا اِلٰهَ اِلَّا اللّٰهُ ۝ اَشْهَدُ اَنْ لَٓا اِلٰهَ اِلَّا اللّٰهُ ۝ اَشْهَدُ اَنَّ مُحَمَّداً رَسُولُ اللّٰهِ ۝ اَشْهَدُ اَنَّ مُحَمَّداً رَسُولُ اللّٰهِ ۝ حَيَّ عَلَى الصَّلٰوةِ ۝ حَيَّ عَلَى الصَّلٰوةِ ۝ حَيَّ عَلَى الْفَلَاحِ ۝ حَيَّ عَلَى الْفَلَاحِ ۝ قَدْ قَامَتِ الصَّلٰوةُ ۝ قَدْ قَامَتِ الصَّلٰوةُ ۝ اَللّٰهُ اَكْبَرُ ۝ اَللّٰهُ اَكْبَرُ ۝ لَٓا اِلٰهَ اِلَّا اللّٰهُ",
+          latin: "Allâhü ekber (4x) · Eşhedü en lâ ilâhe illallâh (2x) · Eşhedü enne Muhammeden rasûlullâh (2x) · Hayye ales-salâh (2x) · Hayye alel-felâh (2x) · Kad kâmetis-salâh (2x) · Allâhü ekber (2x) · Lâ ilâhe illallâh (1x).",
+          m: "Erkekler için farz namazlara başlamadan önce okunan tam kâmet."
+        },
+        {
+          title: "3. İftitah Tekbiri & Namaz Akışı",
+          ar: "اَللّٰهُ اَكْبَرُ",
+          latin: "Tekbir → Sübhâneke → Fâtiha → Zamm-ı Sûre → Rükû → Secde → Oturuş (Ettehiyyâtü, Salli, Bârik, Rabbenâ) → Selam.",
+          m: "Namazın rükünlerinin sırası."
+        }
       ],
       tesbih: [
-        { title: "1. Selam Sonrası İlk Dua", ar: "اَللّٰهُمَّ اَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْاِكْرَامِ", h: "Al-lâ-hüm-me en-tes-se-lâ-mü ve min-kes-se-lâm · Te-bâ-rek-te yâ zel-ce-lâ-li vel-ik-râm.", m: "Selam verilir verilmez okunur." },
-        { title: "2. 33'lü Tesbihat (Sübhânallah, Elhamdülillah, Allâhu Ekber)", ar: "سُبْحَانَ اللّٰهِ (٣٣) • اَلْحَمْدُ لِلّٰهِ (٣٣) • اللّٰهُ اَكْبَرُ (٣٣)", h: "33x Süb-hâ-nal-lâh · 33x El-ham-dü lil-lâh · 33x Al-lâ-hü ek-ber · Ardından: Lâ i-lâ-he il-lal-lâ-hü vah-de-hû lâ şe-rî-ke leh.", m: "Her farz namazın ardından tam tesbihat." },
-        { title: "3. Âyetel Kürsî & Namaz Duası", ar: "اَللّٰهُ لَٓا اِلٰهَ اِلَّا هُوَۚ", h: "Âyetel Kürsî okunur, ardından Türkçe/Arapça namaz duası yapılır.", m: "Tesbihatın tamamlayıcısı." }
+        {
+          title: "1. Selam Sonrası İlk Dua",
+          ar: "اَللّٰهُمَّ اَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْاِكْرَامِ",
+          latin: "Allâhümme entes-selâmü ve minkes-selâm, tebârekte yâ zel-celâli vel-ikrâm.",
+          m: "Allah'ım! Sen selâmsın, esenlik sendendir. Ey celal ve ikram sahibi, Sen yücesin."
+        },
+        {
+          title: "2. 33'lü Tesbihat & Tevhid",
+          ar: "سُبْحَانَ اللّٰهِ ﴿٣٣﴾ ۝ اَلْحَمْدُ لِلّٰهِ ﴿٣٣﴾ ۝ اللّٰهُ اَكْبَرُ ﴿٣٣﴾ ۝ لَٓا اِلٰهَ اِلَّا اللّٰهُ وَحْدَهُ لَا شَر۪يكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَد۪يرٌ",
+          latin: "33x Sübhânallâh · 33x Elhamdülillâh · 33x Allâhu Ekber · 1x Lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehül mülkü ve lehül hamdü ve hüve alâ külli şey'in kadîr.",
+          m: "Her farz namazın ardından okunması sünnet olan tesbihat."
+        },
+        {
+          title: "3. Âyetel Kürsî",
+          ar: "اَللّٰهُ لَٓا اِلٰهَ اِلَّا هُوَۚ اَلْحَيُّ الْقَيُّومُۚ لَا تَاْخُذُهُ سِنَةٌ وَلَا نَوْمٌۜ لَهُ مَا فِي السَّمٰوَاتِ وَمَا فِي الْاَرْضِۜ مَنْ ذَا الَّذ۪ي يَشْفَعُ عِنْدَهُٓ اِلَّا بِاِذْنِهِۜ يَعْلَمُ مَا بَيْنَ اَيْد۪يهِمْ وَمَا خَلْفَهُمْۚ وَلَا يُح۪يطُونَ بِشَيْءٍ مِنْ عِلْمِهِٓ اِلَّا بِمَا شَٓاءَۚ وَسِعَ كُرْسِيُّهُ السَّمٰوَاتِ وَالْاَرْضَۚ وَلَا يَؤُ۫دُهُ حِفْظُهُمَاۚ وَهُوَ الْعَلِيُّ الْعَظ۪يمُ",
+          latin: "Allâhü lâ ilâhe illâ hüvel hayyül kayyûm...",
+          m: "Tesbihatın tamamlayıcısı olarak okunur ve ardından dua edilir."
+        }
       ],
       vakit: [
-        { title: "Sabah Sonrası (Haşr Son 3 Ayet)", ar: "هُوَ اللّٰهُ الَّذ۪ي لَٓا اِلٰهَ اِلَّا هُوَۚ", h: "Hü-val-lâ-hül-le-zî lâ i-lâ-he il-lâ hû (Haşr 22–24) + Sabah duası.", m: "Sabah namazı sonrası." },
-        { title: "Öğle & İkindi Sonrası", ar: "اَللّٰهُمَّ اَعِنِّي عَلٰى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ", h: "Al-lâ-hüm-me e-in-nî a-lâ zik-ri-ke ve şük-ri-ke ve hüs-ni i-bâ-de-tik.", m: "Öğle/İkindi tesbihatı sonrası." },
-        { title: "Akşam Sonrası (7x Ecirnâ)", ar: "اَللّٰهُمَّ اَجِرْنَا مِنَ النَّارِ", h: "7x Al-lâ-hüm-me e-cir-nâ mi-nen-nâr + Hüvallâhüllezî.", m: "Akşam namazı sonrası." },
-        { title: "Yatsı Sonrası (Âmenerrasûlü)", ar: "اٰمَنَ الرَّسُولُ بِمَٓا اُنْزِلَ اِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَۜ", h: "Â-me-ner-ra-sû-lü bi-mâ ün-zi-le i-ley-hi min rab-bi-hî vel mü'-mi-nûn (Bakara 285–286).", m: "Yatsı namazı sonrası okunur." }
+        {
+          title: "Sabah Sonrası — Hüvallâhüllezî (Haşr 22–24)",
+          ar: "هُوَ اللّٰهُ الَّذ۪ي لَٓا اِلٰهَ اِلَّا هُوَۚ عَالِمُ الْغَيْبِ وَالشَّهَادَةِۚ هُوَ الرَّحْمٰنُ الرَّح۪يمُ ﴿٢٢﴾ هُوَ اللّٰهُ الَّذ۪ي لَٓا اِلٰهَ اِلَّا هُوَۚ اَلْمَلِكُ الْقُدُّوسُ السَّلَامُ الْمُؤْمِنُ الْمُهَيْمِنُ الْعَز۪يزُ الْجَبَّارُ الْمُتَكَبِّرُۜ سُبْحَانَ اللّٰهِ عَمَّا يُشْرِكُونَ ﴿٢٣﴾ هُوَ اللّٰهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ لَهُ الْاَسْمَٓاءُ الْحُسْنٰىۜ يُسَبِّحُ لَهُ مَا فِي السَّمٰوَاتِ وَالْاَرْضِۚ وَهُوَ الْعَز۪يزُ الْحَك۪يمُ ﴿٢٤﴾",
+          latin: "Hüvallâhüllezî lâ ilâhe illâ hû. Âlimül ğaybi veş-şehâdeh. Hüver-rahmânür-rahîm. Hüvallâhüllezî lâ ilâhe illâ hû. El-melikül kuddûsüs-selâmül mü'minül müheyminül azîzül cebbârül mütekebbir. Sübhânallâhi ammâ yüşrikûn. Hüvallâhül hâlikul bâriül musavviru lehül esmâül hüsnâ. Yüsebbihu lehû mâ fis-semâvâti vel-ard. Ve hüvel azîzül hakîm.",
+          m: "O, kendisinden başka ilah olmayan, gaybı ve görüleni bilen, Rahmân ve Rahîm olan Allah'tır."
+        },
+        {
+          title: "Öğle & İkindi Sonrası",
+          ar: "اَللّٰهُمَّ اَعِنِّي عَلٰى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+          latin: "Allâhümme einnî alâ zikrike ve şükrike ve husni ibâdetik.",
+          m: "Allah'ım! Seni zikretmek, sana şükretmek ve sana güzelce kulluk etmek hususunda bana yardım et."
+        },
+        {
+          title: "Akşam Sonrası — 7x Allâhümme Ecirnâ",
+          ar: "اَللّٰهُمَّ اَجِرْنَا مِنَ النَّارِ ﴿٧﴾",
+          latin: "Allâhümme ecirnâ minen-nâr (7 kez). Ardından Haşr Suresi son 3 ayet (Hüvallâhüllezî) okunur.",
+          m: "Allah'ım! Bizi cehennem ateşinden koru."
+        },
+        {
+          title: "Yatsı Sonrası — Âmenerrasûlü (Bakara 285–286)",
+          ar: "اٰمَنَ الرَّسُولُ بِمَٓا اُنْزِلَ اِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَۜ كُلٌّ اٰمَنَ بِاللّٰهِ وَمَلٰٓئِكَتِه۪ وَكُتُبِه۪ وَرُسُلِه۪ۜ لَا نُفَرِّقُ بَيْنَ اَحَدٍ مِنْ رُسُلِه۪۠ وَقَالُوا سَمِعْنَا وَاَطَعْنَا غُفْرَانَكَ رَبَّنَا وَاِلَيْكَ الْمَص۪يرُ ﴿٢٨٥﴾ لَا يُكَلِّفُ اللّٰهُ نَفْساً اِلَّا وُسْعَهَاۜ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْۜ رَبَّنَا لَا تُؤَاخِذْنَٓا اِنْ نَس۪ينَٓا اَوْ اَخْطَاْنَاۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَٓا اِصْراً كَمَا حَمَلْتَهُ عَلَى الَّذ۪ينَ مِنْ قَبْلِنَاۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِه۪ۚ وَاعْفُ عَنَّا۠ وَاغْفِرْ لَنَا۠ وَارْحَمْنَا۠ اَنْتَ مَوْلٰينَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِر۪ينَ ﴿٢٨٦﴾",
+          latin: "Âmenerrasûlü bimâ ünzile ileyhi min rabbihî vel mü'minûn. Küllün âmene billâhi ve melâiketihî ve kütübihî ve rusülih. Lâ nüferriku beyne ehadin min rusülih. Ve kâlû semi'nâ ve eta'nâ ğufrâneke rabbenâ ve ileykel masîr. Lâ yükellifullâhü nefsen illâ vüs'ahâ. Lehâ mâ kesebet ve aleyhâ mektesebet. Rabbenâ lâ tüâhıznâ in nesînâ ev ahta'nâ. Rabbenâ ve lâ tahmil aleynâ ısran kemâ hameltehû alellezîne min kablinâ. Rabbenâ ve lâ tühammilnâ mâ lâ tâkate lenâ bih. Va'fü annâ, vağfir lenâ, verhamnâ. Ente mevlânâ fensurnâ alel kavmil kâfirîn.",
+          m: "Peygamber, Rabbinden kendisine indirilene iman etti, müminler de iman ettiler..."
+        }
       ]
     };
 
@@ -329,6 +630,7 @@
       pts: parseInt(localStorage.getItem("ev_pts") || "0", 10),
       streak: parseInt(localStorage.getItem("ev_streak") || "0", 10),
       done: JSON.parse(localStorage.getItem("ev_done") || "{}"),
+      arSize: parseInt(localStorage.getItem("ev_ar_size") || "29", 10),
       timings: null,
       qibla: 151.6,
       flow: "kamet",
@@ -344,7 +646,19 @@
       localStorage.setItem("ev_pts", state.pts);
       localStorage.setItem("ev_streak", state.streak);
       localStorage.setItem("ev_done", JSON.stringify(state.done));
+      localStorage.setItem("ev_ar_size", state.arSize);
     };
+
+    // Pusula çizgilerini oluştur
+    (function buildTicks() {
+      const dial = document.getElementById("dial");
+      for (let i = 0; i < 36; i++) {
+        const d = document.createElement("div");
+        d.className = "tick" + (i % 3 === 0 ? " major" : "");
+        d.style.transform = `rotate(${i * 10}deg)`;
+        dial.appendChild(d);
+      }
+    })();
 
     function calcQibla(lat, lon) {
       const kLat = 21.4225 * Math.PI/180, kLon = 39.8262 * Math.PI/180;
@@ -357,70 +671,69 @@
       const a = Math.sin(dLat/2)**2 + Math.cos(lat*Math.PI/180)*Math.cos(21.4225*Math.PI/180)*Math.sin(dLon/2)**2;
       return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)));
     }
-    function updateQibla(heading = 0) {
+    function updateQibla(heading = null) {
       state.qibla = calcQibla(state.lat, state.lon);
-      const rel = ((state.qibla - heading) % 360 + 360) % 360;
-      const diff = Math.min(rel, 360 - rel);
       document.getElementById("qDeg").textContent = `${state.qibla.toFixed(1)}°`;
-      document.getElementById("qDist").textContent = `Kâbe'ye yaklaşık ${calcDistKm(state.lat, state.lon)} km`;
-      document.getElementById("dial").style.transform = `rotate(${-heading}deg)`;
-      document.getElementById("needle").style.transform = `rotate(${rel}deg)`;
+      document.getElementById("qDist").textContent = `${calcDistKm(state.lat, state.lon)} km`;
+      const h = heading ?? 0;
+      document.getElementById("qHeading").textContent = heading === null ? "--°" : `${Math.round(h)}°`;
+      document.getElementById("dial").style.transform = `rotate(${-h}deg)`;
+      const rel = ((state.qibla - h) % 360 + 360) % 360;
+      document.getElementById("kaabaPointer").style.transform = `rotate(${rel}deg)`;
+      const diff = Math.min(rel, 360 - rel);
       const badge = document.getElementById("qBadge");
-      if (diff <= 5) { badge.textContent = "Kıble Hizalandı ✓"; badge.className = "badge ok"; }
-      else { badge.textContent = `Sapma: ${diff.toFixed(0)}°`; badge.className = "badge"; }
+      const outer = document.getElementById("compassOuter");
+      if (heading !== null && diff <= 5) {
+        badge.textContent = "Kıble Yönündesiniz ✓";
+        badge.className = "status-badge ok";
+        outer.classList.add("aligned");
+      } else if (heading !== null) {
+        badge.textContent = `Kâbe'ye ${diff.toFixed(0)}° kaldı`;
+        badge.className = "status-badge";
+        outer.classList.remove("aligned");
+      }
     }
 
-    function speakText(text, lang = "tr-TR") {
-      if (!("speechSynthesis" in window)) return alert("Bu tarayıcı sesli okumayı desteklemiyor.");
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang;
-      u.rate = 0.92;
-      window.speechSynthesis.speak(u);
+    function applyArabicSize() {
+      document.querySelectorAll(".ar").forEach(el => { el.style.fontSize = state.arSize + "px"; });
     }
 
     function accHTML(items) {
       return items.map((it, idx) => `
         <div class="acc-item ${idx === 0 ? "open" : ""}">
           <button class="acc-head" type="button"><span>${it.title}</span><span>▾</span></button>
-          <div class="acc-body" data-surah="${it.apiSurah || ""}">
-            ${it.ar ? `<div class="ar">${it.ar}</div>` : ""}
-            <div class="hayrat">${it.h || ""}</div>
-            <div class="tr">${it.m || ""}</div>
-            <div class="audio-row">
-              ${it.apiSurah ? `<button class="mini-btn load-yasin" type="button">Yâsîn Ayetlerini Yükle</button>` : ""}
-              <button class="mini-btn speak-tr" type="button">🔊 Sesli Oku</button>
-              <button class="mini-btn speak-stop" type="button">⏹ Durdur</button>
-            </div>
+          <div class="acc-body">
+            ${it.ar ? `<div class="ar" style="font-size:${state.arSize}px">${it.ar}</div>` : (it.apiSurah ? `<div class="ar" style="font-size:${state.arSize}px"></div>` : "")}
+            ${it.latin ? `<div class="latin">${it.latin}</div>` : ""}
+            ${it.m ? `<div class="meaning">${it.m}</div>` : ""}
+            ${it.apiSurah ? `<div style="margin-top:10px;"><button class="btn primary load-yasin" type="button">Yâsîn-i Şerîf'in Tamamını Yükle (83 Ayet)</button></div>` : ""}
           </div>
         </div>
       `).join("");
     }
 
-    function bindAcc(container, sourceList) {
-      container.querySelectorAll(".acc-head").forEach((btn, i) => {
+    function bindAcc(container) {
+      container.querySelectorAll(".acc-head").forEach(btn => {
         btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
-      });
-      container.querySelectorAll(".speak-tr").forEach((btn, i) => {
-        btn.addEventListener("click", () => {
-          const it = sourceList[i];
-          speakText(`${it.title}. ${it.h || ""} ${it.m || ""}`, "tr-TR");
-        });
-      });
-      container.querySelectorAll(".speak-stop").forEach(btn => {
-        btn.addEventListener("click", () => window.speechSynthesis?.cancel());
       });
       container.querySelectorAll(".load-yasin").forEach(btn => {
         btn.addEventListener("click", async () => {
           const body = btn.closest(".acc-body");
-          body.querySelector(".tr").textContent = "Yâsîn-i Şerîf yükleniyor...";
+          btn.textContent = "Yükleniyor...";
           try {
-            const r = await fetch("https://api.alquran.cloud/v1/surah/36/editions/quran-uthmani,tr.diyanet");
+            const r = await fetch("https://api.alquran.cloud/v1/surah/36/editions/quran-uthmani,tr.transliteration,tr.diyanet");
             const j = await r.json();
-            const ar = j.data[0].ayahs, tr = j.data[1].ayahs;
-            body.querySelector(".ar").innerHTML = ar.map(a => `${a.text} <b>(${a.numberInSurah})</b>`).join(" ");
-            body.querySelector(".tr").innerHTML = tr.map(a => `<b>${a.numberInSurah}.</b> ${a.text}`).join("<br>");
-          } catch { body.querySelector(".tr").textContent = "Yüklenemedi."; }
+            const ar = j.data[0].ayahs, read = j.data[1].ayahs, mean = j.data[2].ayahs;
+            body.innerHTML = ar.map((a, i) => `
+              <div class="ayah-block">
+                <div class="ar" style="font-size:${state.arSize}px">${a.text} <span style="font-size:15px;color:var(--accent);">﴿${a.numberInSurah}﴾</span></div>
+                <div class="latin">${read[i]?.text || ""}</div>
+                <div class="meaning"><b>${a.numberInSurah}.</b> ${mean[i]?.text || ""}</div>
+              </div>
+            `).join("");
+          } catch {
+            btn.textContent = "Yüklenemedi, tekrar dene";
+          }
         });
       });
     }
@@ -428,24 +741,23 @@
     function renderSure() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const base = state.sureMode === "sure" ? SURE_LIST : IC_DUA_LIST;
-      const filtered = base.filter(x => (x.title + " " + (x.m || "") + " " + (x.h || "")).toLowerCase().includes(q));
+      const filtered = base.filter(x => (x.title + " " + (x.m || "") + " " + (x.latin || "")).toLowerCase().includes(q));
       const box = document.getElementById("sureAccordion");
       box.innerHTML = accHTML(filtered);
-      bindAcc(box, filtered);
+      bindAcc(box);
     }
 
     function renderFlow() {
-      const list = FLOW_DATA[state.flow];
       const box = document.getElementById("flowAccordion");
-      box.innerHTML = accHTML(list);
-      bindAcc(box, list);
+      box.innerHTML = accHTML(FLOW_DATA[state.flow]);
+      bindAcc(box);
     }
 
     function renderStats() {
       const d = state.done[todayKey()] || [];
       document.getElementById("pts").textContent = state.pts;
       document.getElementById("streak").textContent = state.streak;
-      document.getElementById("doneCnt").textContent = d.length;
+      document.getElementById("doneCnt").textContent = `${d.length}/5`;
     }
 
     function renderVakitler() {
@@ -458,7 +770,7 @@
         const dt = new Date(); dt.setHours(h, m, 0, 0);
         if (dt > now) { nextKey = k; break; }
       }
-      document.getElementById("vakitList").innerHTML = PRAYERS.map(([k, label, track]) => {
+      document.getElementById("vakitList").innerHTML = PRAYERS.map(([k, label, desc, track]) => {
         const t = state.timings[k].split(" ")[0];
         const isDone = done.includes(k);
         return `
@@ -466,10 +778,10 @@
             <div class="vakit-left">
               ${track
                 ? `<button class="chk ${isDone ? "done" : ""}" data-k="${k}">${isDone ? "✓" : ""}</button>`
-                : `<span class="muted-tag">☀️</span>`}
+                : `<div style="width:26px;text-align:center;font-size:17px;">☀️</div>`}
               <div>
-                <div style="font-weight:600;">${label}</div>
-                ${!track ? `<div class="muted-tag">Güneş doğuşu (takip dışı)</div>` : ""}
+                <div class="vakit-name">${label}</div>
+                <div class="vakit-desc">${desc}</div>
               </div>
             </div>
             <div class="vakit-time">${t}</div>
@@ -498,35 +810,48 @@
     async function fetchVakit() {
       const n = new Date();
       const d = `${String(n.getDate()).padStart(2,"0")}-${String(n.getMonth()+1).padStart(2,"0")}-${n.getFullYear()}`;
-      document.getElementById("locLabel").textContent = `${state.gps ? "GPS" : state.city} · Yükleniyor`;
+      document.getElementById("locLabel").textContent = `${state.gps ? "GPS" : state.city} · Yükleniyor...`;
       try {
         const r = await fetch(`https://api.aladhan.com/v1/timings/${d}?latitude=${state.lat}&longitude=${state.lon}&method=13`);
         const j = await r.json();
         state.timings = j.data.timings;
         const h = j.data.date.hijri;
         document.getElementById("hijriLabel").textContent = `${h.day} ${h.month.en} ${h.year}`;
-        document.getElementById("gregLabel").textContent = n.toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
-        document.getElementById("locLabel").textContent = `${state.gps ? "GPS" : state.city} · Diyanet`;
+        document.getElementById("gregLabel").textContent = n.toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        document.getElementById("locLabel").textContent = `${state.gps ? "GPS Konumu" : state.city} · Diyanet`;
         renderVakitler();
         updateQibla();
       } catch {
-        document.getElementById("locLabel").textContent = "Bağlantı hatası";
+        document.getElementById("locLabel").textContent = "Bağlantı hatası — interneti kontrol et";
       }
     }
 
     setInterval(() => {
       if (!state.timings) return;
       const now = new Date();
-      let target = null, label = "İmsak";
-      for (const [k, l] of PRAYERS) {
+      let prevTime = null, target = null, label = "Sabah";
+      const times = PRAYERS.map(([k, l]) => {
         const [h, m] = state.timings[k].split(" ")[0].split(":").map(Number);
         const dt = new Date(); dt.setHours(h, m, 0, 0);
-        if (dt > now) { target = dt; label = l; break; }
+        return { k, l, dt };
+      });
+      for (let i = 0; i < times.length; i++) {
+        if (times[i].dt > now) {
+          target = times[i].dt;
+          label = times[i].l;
+          prevTime = i > 0 ? times[i-1].dt : new Date(times[times.length-1].dt.getTime() - 86400000);
+          break;
+        }
       }
       if (!target) {
-        const [h, m] = state.timings.Fajr.split(" ")[0].split(":").map(Number);
-        target = new Date(); target.setDate(target.getDate()+1); target.setHours(h, m, 0, 0);
+        prevTime = times[times.length-1].dt;
+        target = new Date(times[0].dt.getTime() + 86400000);
+        label = times[0].l;
       }
+      const total = Math.max(1, target - prevTime);
+      const elapsed = Math.min(total, Math.max(0, now - prevTime));
+      document.getElementById("vakitProgress").style.width = `${(elapsed / total) * 100}%`;
+
       const diff = Math.max(0, target - now);
       const hh = String(Math.floor(diff/3600000)).padStart(2,"0");
       const mm = String(Math.floor((diff%3600000)/60000)).padStart(2,"0");
@@ -553,7 +878,7 @@
       navigator.geolocation?.getCurrentPosition(p => {
         state.lat = p.coords.latitude; state.lon = p.coords.longitude; state.gps = true;
         save(); fetchVakit();
-      });
+      }, () => alert("Konum izni alınamadı."));
     });
     document.getElementById("segSure").addEventListener("click", () => {
       state.sureMode = "sure";
@@ -572,11 +897,17 @@
       document.querySelectorAll("[data-flow]").forEach(x => x.classList.remove("active"));
       b.classList.add("active"); state.flow = b.dataset.flow; renderFlow();
     }));
+    document.getElementById("fontDown").addEventListener("click", () => { state.arSize = Math.max(20, state.arSize - 3); save(); applyArabicSize(); });
+    document.getElementById("fontReset").addEventListener("click", () => { state.arSize = 29; save(); applyArabicSize(); });
+    document.getElementById("fontUp").addEventListener("click", () => { state.arSize = Math.min(44, state.arSize + 3); save(); applyArabicSize(); });
     document.getElementById("simBtn").addEventListener("click", () => updateQibla(0));
     document.getElementById("sensorBtn").addEventListener("click", async () => {
       if (typeof DeviceOrientationEvent?.requestPermission === "function") {
         const perm = await DeviceOrientationEvent.requestPermission();
-        if (perm !== "granted") return;
+        if (perm !== "granted") {
+          document.getElementById("qBadge").textContent = "Pusula izni verilmedi";
+          return;
+        }
       }
       window.addEventListener("deviceorientation", e => {
         const h = e.webkitCompassHeading ?? (360 - (e.alpha || 0));
