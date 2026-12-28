@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Ezan Vakti & İbadet</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ezan Vakti" />
+  <meta name="theme-color" content="#0b1220" />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #131d31;
+      --card-2: #192640;
+      --text: #f3f6fc;
+      --muted: #93a4c3;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --gold: #f59e0b;
+      --border: rgba(255, 255, 255, 0.08);
+      --danger: #ef4444;
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-2: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.12);
+      --border: rgba(15, 23, 42, 0.09);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+      min-height: 100vh;
+    }
+    header {
+      padding: calc(14px + env(safe-area-inset-top)) 16px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 20;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 700; }
+    .brand small { color: var(--muted); font-size: 12px; display: block; margin-top: 2px; }
+    .top-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    main { padding: 14px 16px; max-width: 640px; margin: 0 auto; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #064e3b, #0f172a 75%);
+      color: #fff;
+      border: none;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; opacity: 0.9; }
+    .countdown { font-size: 40px; font-weight: 800; letter-spacing: 1px; margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
+    .sub-info { font-size: 13px; opacity: 0.85; }
+    .score-bar {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      background: rgba(255,255,255,0.12);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .row-controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    select, .btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+    select { flex: 1; }
+    .btn { cursor: pointer; font-weight: 600; }
+    .btn-accent { background: var(--accent); color: #fff; border: none; }
+    .prayer-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .prayer-item.next {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .prayer-left { display: flex; align-items: center; gap: 12px; }
+    .check-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--muted);
+      background: transparent;
+      color: #fff;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .check-btn.done {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .prayer-name { font-weight: 600; font-size: 15px; }
+    .prayer-time { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    /* Pusula */
+    .compass-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 0;
+    }
+    .compass-ring {
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      border: 4px solid var(--accent);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, var(--card-2), var(--card));
+    }
+    .compass-dial {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      transition: transform 0.15s linear;
+    }
+    .dir-n { position: absolute; top: 4px; left: 50%; transform: translateX(-50%); font-weight: 800; color: var(--danger); font-size: 14px; }
+    .qibla-needle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 6px;
+      height: 92px;
+      background: linear-gradient(to top, transparent, var(--gold));
+      transform-origin: bottom center;
+      margin-left: -3px;
+      margin-top: -92px;
+      border-radius: 6px;
+      transition: transform 0.15s linear;
+    }
+    .qibla-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--gold);
+      position: relative;
+      z-index: 3;
+    }
+    /* Metin Kartları */
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      white-space: nowrap;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .arabic {
+      font-size: 22px;
+      line-height: 2;
+      text-align: right;
+      direction: rtl;
+      margin: 10px 0;
+      font-family: "Traditional Arabic", "Geeza Pro", "Amiri", serif;
+    }
+    .translit { color: var(--gold); font-size: 14px; line-height: 1.6; margin: 6px 0; }
+    .meaning { color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .ayah-block { border-bottom: 1px solid var(--border); padding: 10px 0; }
+    .ayah-block:last-child { border-bottom: none; }
+    /* Alt Menü */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px calc(10px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 4px 10px;
+    }
+    .nav-btn.active { color: var(--accent); }
+    .nav-btn span.ico { font-size: 20px; }
+    .status-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Ezan Vakti & İbadet</h1>
+      <small id="locationLabel">Bursa · Yükleniyor...</small>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="gpsBtn" title="Konumumu Al">📍</button>
+      <button class="icon-btn" id="themeBtn" title="Tema Değiştir">🌓</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- SEKME 1: VAKİTLER -->
+    <section id="tab-vakitler" class="tab-pane active">
+      <div class="card hero">
+        <div class="hero-top">
+          <span id="nextLabel">Sonraki Vakit</span>
+          <span id="hijriDate">--</span>
+        </div>
+        <div class="countdown" id="countdown">--:--:--</div>
+        <div class="sub-info" id="todayDate">--</div>
+        <div class="score-bar">
+          <div class="pill">⭐ Toplam: <span id="totalPoints">0</span> Puan</div>
+          <div class="pill">🔥 Seri: <span id="streakCount">0</span> Gün</div>
+          <div class="pill">✅ Bugün: <span id="todayDone">0</span>/5</div>
+        </div>
+      </div>
+
+      <div class="row-controls">
+        <select id="citySelect">
+          <option value="Bursa">Bursa</option>
+          <option value="Istanbul">İstanbul</option>
+          <option value="Ankara">Ankara</option>
+          <option value="Izmir">İzmir</option>
+          <option value="Konya">Konya</option>
+          <option value="Antalya">Antalya</option>
+          <option value="Trabzon">Trabzon</option>
+          <option value="Samsun">Samsun</option>
+          <option value="Gaziantep">Gaziantep</option>
+          <option value="Diyarbakir">Diyarbakır</option>
+        </select>
+        <button class="btn btn-accent" id="refreshBtn">Yenile</button>
+      </div>
+
+      <div id="prayerList"></div>
+      <p class="status-note">Namazı kıldığında yuvarlak ikona dokun: <b>+20 puan</b>. Günlük 5 vakti tamamlarsan <b>+50 bonus</b> kazanırsın.</p>
+    </section>
+
+    <!-- SEKME 2: KIBLE -->
+    <section id="tab-kible" class="tab-pane">
+      <div class="card">
+        <h3 style="margin:0 0 6px;">Kıble Pusulası</h3>
+        <small style="color:var(--muted);" id="qiblaInfo">Bölgeye göre gerçek kıble açısı hesaplanıyor...</small>
+        <div class="compass-wrap">
+          <div class="compass-ring">
+            <div class="compass-dial" id="compassDial">
+              <div class="dir-n">K</div>
+            </div>
+            <div class="qibla-needle" id="qiblaNeedle"></div>
+            <div class="qibla-dot"></div>
+          </div>
+          <p style="margin:14px 0 8px; font-weight:700; font-size:18px;" id="qiblaDeg">--°</p>
+          <button class="btn btn-accent" id="compassPermBtn">Pusula Sensörünü Başlat (iOS)</button>
+          <p class="status-note" id="compassStatus">Sarı ibre Kâbe yönünü gösterir. iPhone'da butona basıp hareket izni ver.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKME 3: SURELER & YASİN -->
+    <section id="tab-sureler" class="tab-pane">
+      <div class="sub-tabs" id="surahTabs"></div>
+      <div class="card" id="surahContent"></div>
+    </section>
+
+    <!-- SEKME 4: VAKİT DUALARI -->
+    <section id="tab-dualar" class="tab-pane">
+      <div class="sub-tabs" id="duaTabs"></div>
+      <div class="card" id="duaContent"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="vakitler"><span class="ico">🕌</span>Vakitler</button>
+    <button class="nav-btn" data-tab="kible"><span class="ico">🧭</span>Kıble</button>
+    <button class="nav-btn" data-tab="sureler"><span class="ico">📖</span>Sure & Yasin</button>
+    <button class="nav-btn" data-tab="dualar"><span class="ico">🤲</span>Dualar</button>
+  </nav>
+
+  <script>
+    const CITY_COORDS = {
+      Bursa: { lat: 40.1885, lon: 29.0610 },
+      Istanbul: { lat: 41.0082, lon: 28.9784 },
+      Ankara: { lat: 39.9334, lon: 32.8597 },
+      Izmir: { lat: 38.4237, lon: 27.1428 },
+      Konya: { lat: 37.8746, lon: 32.4932 },
+      Antalya: { lat: 36.8969, lon: 30.7133 },
+      Trabzon: { lat: 41.0027, lon: 39.7168 },
+      Samsun: { lat: 41.2867, lon: 36.3300 },
+      Gaziantep: { lat: 37.0662, lon: 37.3833 },
+      Diyarbakir: { lat: 37.9144, lon: 40.2306 }
+    };
+
+    const PRAYERS = [
+      { key: "Fajr", label: "Sabah (İmsak)", track: true },
+      { key: "Sunrise", label: "Güneş", track: false },
+      { key: "Dhuhr", label: "Öğle", track: true },
+      { key: "Asr", label: "İkindi", track: true },
+      { key: "Maghrib", label: "Akşam", track: true },
+      { key: "Isha", label: "Yatsı", track: true }
+    ];
+
+    const SURAHS = [
+      {
+        id: "fatiha",
+        title: "Fâtiha",
+        arabic: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ ﴿١﴾ اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَم۪ينَۙ ﴿٢﴾ اَلرَّحْمٰنِ الرَّح۪يمِۙ ﴿٣﴾ مَالِكِ يَوْمِ الدّ۪ينِۜ ﴿٤﴾ اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَع۪ينُۜ ﴿٥﴾ اِهْدِنَا الصِّرَاطَ الْمُسْتَق۪يمَۙ ﴿٦﴾ صِرَاطَ الَّذ۪ينَ اَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّٓالّ۪ينَ ﴿٧﴾",
+        translit: "Elhamdü lillâhi rabbil âlemîn. Errahmânirrahîm. Mâliki yevmiddîn. İyyâke na'büdü ve iyyâke nestaîn. İhdinas sırâtal müstekîm. Sırâtallezîne en'amte aleyhim ğayril mağdûbi aleyhim ve leddâllîn.",
+        meaning: "Rahmân ve Rahîm olan Allah'ın adıyla. Hamd, âlemlerin Rabbi, Rahmân, Rahîm, hesap ve ceza gününün sahibi Allah'a mahsustur. Yalnız sana kulluk eder ve yalnız senden yardım dileriz. Bizi doğru yola, kendilerine nimet verdiklerinin yoluna ilet; gazaba uğrayanların ve sapıtanlarınkine değil."
+      },
+      {
+        id: "ihlas",
+        title: "İhlâs",
+        arabic: "قُلْ هُوَ اللّٰهُ اَحَدٌۚ ﴿١﴾ اَللّٰهُ الصَّمَدُۚ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْۙ ﴿٣﴾ وَلَمْ يَكُنْ لَهُ كُفُواً اَحَدٌ ﴿٤﴾",
+        translit: "Kul hüvallâhü ehad. Allâhüssamed. Lem yelid ve lem yûled. Ve lem yekün lehû küfüven ehad.",
+        meaning: "De ki: O Allah tektir. Allah Samed'dir (her şey O'na muhtaçtır, O hiçbir şeye muhtaç değildir). Doğurmamış ve doğurulmamıştır. Hiçbir şey O'na denk değildir."
+      },
+      {
+        id: "felak",
+        title: "Felâk",
+        arabic: "قُلْ اَعُوذُ بِرَبِّ الْفَلَقِۙ ﴿١﴾ مِنْ شَرِّ مَا خَلَقَۙ ﴿٢﴾ وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَۙ ﴿٣﴾ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِۙ ﴿٤﴾ وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ ﴿٥﴾",
+        translit: "Kul eûzü birabbil felak. Min şerri mâ halak. Ve min şerri ğâsikın izâ vekab. Ve min şerrin neffâsâti fil ukad. Ve min şerri hâsidin izâ hased.",
+        meaning: "De ki: Yarattığı şeylerin şerrinden, karanlığı çöktüğü zaman gecenin şerrinden, düğümlere üfleyenlerin şerrinden ve haset ettiği zaman hasetçinin şerrinden sabahın Rabbine sığınırım."
+      },
+      {
+        id: "nas",
+        title: "Nâs",
+        arabic: "قُلْ اَعُوذُ بِرَبِّ النَّاسِۙ ﴿١﴾ مَلِكِ النَّاسِۙ ﴿٢﴾ اِلٰهِ النَّاسِۙ ﴿٣﴾ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِۖ ﴿٤﴾ اَلَّذ۪ي يُوَسْوِسُ ف۪ي صُدُورِ النَّاسِۙ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾",
+        translit: "Kul eûzü birabbin nâs. Melikin nâs. İlâhin nâs. Min şerril vesvâsil hannâs. Ellezî yüvesvisü fî sudûrin nâs. Minel cinneti ven nâs.",
+        meaning: "De ki: İnsanların kalplerine vesvese veren, sinsi vesvesecinin şerrinden, gerek cinlerden gerek insanlardan olsun, insanların Rabbine, insanların Melik'ine, insanların İlâh'ına sığınırım."
+      },
+      {
+        id: "kevser",
+        title: "Kevser",
+        arabic: "اِنَّٓا اَعْطَيْنَاكَ الْكَوْثَرَۜ ﴿١﴾ فَصَلِّ لِرَبِّكَ وَانْحَرْۜ ﴿٢﴾ اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ ﴿٣﴾",
+        translit: "İnnâ a'taynâkel kevser. Fesalli lirabbike venhar. İnne şânieke hüvel ebter.",
+        meaning: "Şüphesiz biz sana Kevser'i verdik. O hâlde Rabbin için namaz kıl ve kurban kes. Doğrusu sana buğzeden, soyu kesik olanın ta kendisidir."
+      },
+      {
+        id: "ayetelkursi",
+        title: "Âyetel Kürsî",
+        arabic: "اَللّٰهُ لَٓا اِلٰهَ اِلَّا هُوَۚ اَلْحَيُّ الْقَيُّومُۚ لَا تَاْخُذُهُ سِنَةٌ وَلَا نَوْمٌۜ لَهُ مَا فِي السَّمٰوَاتِ وَمَا فِي الْاَرْضِۜ مَنْ ذَا الَّذ۪ي يَشْفَعُ عِنْدَهُٓ اِلَّا بِاِذْنِهِۜ يَعْلَمُ مَا بَيْنَ اَيْد۪يهِمْ وَمَا خَلْفَهُمْۚ وَلَا يُح۪يطُونَ بِشَيْءٍ مِنْ عِلْمِهِٓ اِلَّا بِمَا شَٓاءَۚ وَسِعَ كُرْسِيُّهُ السَّمٰوَاتِ وَالْاَرْضَۚ وَلَا يَؤُ۫دُهُ حِفْظُهُمَاۚ وَهُوَ الْعَلِيُّ الْعَظ۪يمُ",
+        translit: "Allâhü lâ ilâhe illâ hüvel hayyül kayyûm. Lâ te'huzühû sinetün ve lâ nevm. Lehû mâ fis semâvâti ve mâ fil ard...",
+        meaning: "Allah, kendisinden başka hiçbir ilah olmayandır. Diridir, kayyumdur. O'nu ne bir uyuklama tutabilir, ne de bir uyku. Göklerdeki ve yerdeki her şey O'nundur. O'nun kürsüsü bütün gökleri ve yeri kaplamıştır."
+      },
+      { id: "yasin", title: "Yâsîn-i Şerîf (Tam)", isApi: true, number: 36 }
+    ];
+
+    const DUAS = [
+      {
+        id: "sabah",
+        title: "Sabah",
+        arabic: "اَللّٰهُمَّ اِنِّي اَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا",
+        translit: "Allâhümme innî es'elüke ilmen nâfian, ve rızkan tayyiben, ve amelen mütekabbelen.",
+        meaning: "Allah'ım! Senden faydalı ilim, helal ve temiz rızık ve kabul olunmuş amel isterim.",
+        extra: "Sabah namazından sonra ayrıca 3 kez İhlâs, Felâk, Nâs ve 10 kez 'Lâ ilâhe illallâhü vahdehû lâ şerîke leh...' okunması tavsiye edilir. Devamında Haşr Suresi'nin son 3 ayeti (Hüvallâhüllezî) okunur."
+      },
+      {
+        id: "ogle",
+        title: "Öğle",
+        arabic: "اَللّٰهُمَّ اَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْاِكْرَامِ",
+        translit: "Allâhümme entes-selâmü ve minkes-selâm, tebârekte yâ zel-celâli vel-ikrâm.",
+        meaning: "Allah'ım! Sen selâmsın, esenlik sendendir. Ey celal ve ikram sahibi, Sen yücesin.",
+        extra: "33 Sübhânallah, 33 Elhamdülillah, 33 Allâhu Ekber tesbihatından sonra Âyetel Kürsî okunup günün işlerinde bereket ve kolaylık dilenir."
+      },
+      {
+        id: "ikindi",
+        title: "İkindi",
+        arabic: "اَللّٰهُمَّ اَعِنِّي عَلٰى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+        translit: "Allâhümme einnî alâ zikrike ve şükrike ve husni ibâdetik.",
+        meaning: "Allah'ım! Seni zikretmek, sana şükretmek ve sana güzelce kulluk etmek hususunda bana yardım et.",
+        extra: "Tesbihat ve Âyetel Kürsî'nin ardından Nebe (Amme) Suresi'nden bir bölüm veya kısa istiğfar duaları okunabilir."
+      },
+      {
+        id: "aksam",
+        title: "Akşam",
+        arabic: "اَللّٰهُمَّ اَجِرْنَا مِنَ النَّارِ",
+        translit: "Allâhümme ecirnâ minen-nâr (7 defa).",
+        meaning: "Allah'ım! Bizi cehennem ateşinden koru.",
+        extra: "Akşam namazı sonrası Haşr Suresi'nin son üç ayetini (Hüvallâhüllezî) okumak, tesbihatı çekmek ve günün şükrünü eda etmek güzel bir sünnettir."
+      },
+      {
+        id: "yatsi",
+        title: "Yatsı",
+        arabic: "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي وَبِكَ اَرْفَعُهُ",
+        translit: "Bismike rabbî vada'tü cenbî ve bike erfeuhû.",
+        meaning: "Rabbim! Senin adınla yanımı (yatağa) koydum ve yine Senin yardımınla kaldırırım.",
+        extra: "Yatsı namazından sonra tesbihatla birlikte Âmenerrasûlü (Bakara 285-286) ve Mülk (Tebâreke) Suresi'nin okunması tavsiye edilir."
+      }
+    ];
+
+    let state = {
+      city: localStorage.getItem("ezan_city") || "Bursa",
+      lat: parseFloat(localStorage.getItem("ezan_lat")) || CITY_COORDS.Bursa.lat,
+      lon: parseFloat(localStorage.getItem("ezan_lon")) || CITY_COORDS.Bursa.lon,
+      useGps: localStorage.getItem("ezan_gps") === "1",
+      timings: null,
+      hijri: "",
+      todayKey: new Date().toISOString().slice(0, 10),
+      points: parseInt(localStorage.getItem("ezan_points") || "0", 10),
+      streak: parseInt(localStorage.getItem("ezan_streak") || "0", 10),
+      lastCompleteDate: localStorage.getItem("ezan_last_complete") || "",
+      doneMap: JSON.parse(localStorage.getItem("ezan_done_map") || "{}"),
+      qiblaAngle: 151.6,
+      countdownTimer: null
+    };
+
+    function getTodayDoneList() {
+      const key = new Date().toISOString().slice(0, 10);
+      if (!state.doneMap[key]) state.doneMap[key] = [];
+      return state.doneMap[key];
+    }
+
+    function saveState() {
+      localStorage.setItem("ezan_city", state.city);
+      localStorage.setItem("ezan_lat", String(state.lat));
+      localStorage.setItem("ezan_lon", String(state.lon));
+      localStorage.setItem("ezan_gps", state.useGps ? "1" : "0");
+      localStorage.setItem("ezan_points", String(state.points));
+      localStorage.setItem("ezan_streak", String(state.streak));
+      localStorage.setItem("ezan_last_complete", state.lastCompleteDate);
+      localStorage.setItem("ezan_done_map", JSON.stringify(state.doneMap));
+    }
+
+    function calcQibla(lat, lon) {
+      const kLat = 21.4225 * Math.PI / 180;
+      const kLon = 39.8262 * Math.PI / 180;
+      const uLat = lat * Math.PI / 180;
+      const uLon = lon * Math.PI / 180;
+      const y = Math.sin(kLon - uLon);
+      const x = Math.cos(uLat) * Math.tan(kLat) - Math.sin(uLat) * Math.cos(kLon - uLon);
+      let deg = Math.atan2(y, x) * 180 / Math.PI;
+      return (deg + 360) % 360;
+    }
+
+    function updateScoreUI() {
+      const done = getTodayDoneList().length;
+      document.getElementById("totalPoints").textContent = state.points;
+      document.getElementById("streakCount").textContent = state.streak;
+      document.getElementById("todayDone").textContent = done;
+    }
+
+    function updateQiblaUI(heading = 0) {
+      state.qiblaAngle = calcQibla(state.lat, state.lon);
+      const degRounded = state.qiblaAngle.toFixed(1);
+      document.getElementById("qiblaDeg").textContent = `${degRounded}° (Kuzeyden Saat Yönünde)`;
+      document.getElementById("qiblaInfo").textContent =
+        `${state.useGps ? "GPS Konumu" : state.city} (${state.lat.toFixed(3)}, ${state.lon.toFixed(3)}) için Kâbe yönü`;
+      document.getElementById("compassDial").style.transform = `rotate(${-heading}deg)`;
+      document.getElementById("qiblaNeedle").style.transform = `rotate(${state.qiblaAngle - heading}deg)`;
+    }
+
+    async function fetchTimings() {
+      document.getElementById("locationLabel").textContent =
+        `${state.useGps ? "GPS Konumu" : state.city} · Güncelleniyor...`;
+      const now = new Date();
+      const dateStr = `${String(now.getDate()).padStart(2, "0")}-${String(now.getMonth() + 1).padStart(2, "0")}-${now.getFullYear()}`;
+      const url = `https://api.aladhan.com/v1/timings/${dateStr}?latitude=${state.lat}&longitude=${state.lon}&method=13`;
+      try {
+        const res = await fetch(url);
+        const json = await res.json();
+        if (json.code !== 200) throw new Error("API hatası");
+        state.timings = json.data.timings;
+        const h = json.data.date.hijri;
+        state.hijri = `${h.day} ${h.month.en} ${h.year}`;
+        document.getElementById("hijriDate").textContent = state.hijri;
+        document.getElementById("todayDate").textContent =
+          now.toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        document.getElementById("locationLabel").textContent =
+          `${state.useGps ? "GPS Konumu" : state.city} · Diyanet`;
+        updateQiblaUI();
+        renderPrayers();
+        startCountdown();
+      } catch (e) {
+        document.getElementById("locationLabel").textContent = "Bağlantı hatası — interneti kontrol et";
+      }
+    }
+
+    function parseTimeToDate(hhmm, addDay = 0) {
+      const clean = hhmm.split(" ")[0];
+      const [h, m] = clean.split(":").map(Number);
+      const d = new Date();
+      d.setDate(d.getDate() + addDay);
+      d.setHours(h, m, 0, 0);
+      return d;
+    }
+
+    function findNextPrayer() {
+      if (!state.timings) return null;
+      const now = new Date();
+      for (const p of PRAYERS) {
+        const t = parseTimeToDate(state.timings[p.key]);
+        if (t > now) return { ...p, time: t };
+      }
+      return { ...PRAYERS[0], time: parseTimeToDate(state.timings.Fajr, 1) };
+    }
+
+    function renderPrayers() {
+      const container = document.getElementById("prayerList");
+      if (!state.timings) return;
+      const next = findNextPrayer();
+      const doneList = getTodayDoneList();
+      container.innerHTML = PRAYERS.map(p => {
+        const timeStr = state.timings[p.key].split(" ")[0];
+        const isNext = next && next.key === p.key;
+        const isDone = doneList.includes(p.key);
+        return `
+          <div class="prayer-item ${isNext ? "next" : ""}">
+            <div class="prayer-left">
+              ${p.track
+                ? `<button class="check-btn ${isDone ? "done" : ""}" data-prayer="${p.key}">${isDone ? "✓" : ""}</button>`
+                : `<div style="width:28px; text-align:center;">☀️</div>`}
+              <span class="prayer-name">${p.label}</span>
+            </div>
+            <span class="prayer-time">${timeStr}</span>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".check-btn").forEach(btn => {
+        btn.addEventListener("click", () => togglePrayerDone(btn.dataset.prayer));
+      });
+    }
+
+    function togglePrayerDone(key) {
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const list = getTodayDoneList();
+      const idx = list.indexOf(key);
+      if (idx === -1) {
+        list.push(key);
+        state.points += 20;
+        if (list.length === 5 && state.lastCompleteDate !== todayKey) {
+          state.points += 50;
+          state.streak += 1;
+          state.lastCompleteDate = todayKey;
+          alert("Maşallah! 5 vakti tamamladın: +50 Bonus Puan kazandın! 🎉");
+        }
+      } else {
+        list.splice(idx, 1);
+        state.points = Math.max(0, state.points - 20);
+      }
+      saveState();
+      updateScoreUI();
+      renderPrayers();
+    }
+
+    function startCountdown() {
+      if (state.countdownTimer) clearInterval(state.countdownTimer);
+      state.countdownTimer = setInterval(() => {
+        const currentKey = new Date().toISOString().slice(0, 10);
+        if (currentKey !== state.todayKey) {
+          state.todayKey = currentKey;
+          fetchTimings();
+          return;
+        }
+        const next = findNextPrayer();
+        if (!next) return;
+        const diff = Math.max(0, next.time - new Date());
+        const hrs = Math.floor(diff / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        document.getElementById("nextLabel").textContent = `${next.label} vaktine kalan`;
+        document.getElementById("countdown").textContent =
+          `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      }, 1000);
+    }
+
+    function initSurahs() {
+      const tabs = document.getElementById("surahTabs");
+      tabs.innerHTML = SURAHS.map((s, i) =>
+        `<button class="chip ${i === 0 ? "active" : ""}" data-id="${s.id}">${s.title}</button>`
+      ).join("");
+      tabs.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          tabs.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+          btn.classList.add("active");
+          renderSurah(btn.dataset.id);
+        });
+      });
+      renderSurah(SURAHS[0].id);
+    }
+
+    async function renderSurah(id) {
+      const s = SURAHS.find(x => x.id === id);
+      const box = document.getElementById("surahContent");
+      if (!s.isApi) {
+        box.innerHTML = `
+          <h3 style="margin-top:0;">${s.title}</h3>
+          <div class="arabic">${s.arabic}</div>
+          <div class="translit"><b>Okunuşu:</b> ${s.translit}</div>
+          <div class="meaning"><b>Anlamı:</b> ${s.meaning}</div>
+        `;
+        return;
+      }
+      box.innerHTML = `<h3 style="margin-top:0;">${s.title}</h3><p style="color:var(--muted);">Ayetler yükleniyor...</p>`;
+      try {
+        const res = await fetch(`https://api.alquran.cloud/v1/surah/${s.number}/editions/quran-uthmani,tr.transliteration,tr.diyanet`);
+        const json = await res.json();
+        const ar = json.data[0].ayahs;
+        const trRead = json.data[1].ayahs;
+        const trMean = json.data[2].ayahs;
+        box.innerHTML = `<h3 style="margin-top:0;">${s.title} (83 Ayet)</h3>` +
+          ar.map((a, i) => `
+            <div class="ayah-block">
+              <div class="arabic">${a.text} <span style="font-size:14px; color:var(--accent);">(${a.numberInSurah})</span></div>
+              <div class="translit">${trRead[i]?.text || ""}</div>
+              <div class="meaning">${trMean[i]?.text || ""}</div>
+            </div>
+          `).join("");
+      } catch {
+        box.innerHTML = `<h3 style="margin-top:0;">${s.title}</h3><p>Yasin-i Şerif metni çekilemedi. İnternet bağlantını kontrol edip tekrar dene.</p>`;
+      }
+    }
+
+    function initDuas() {
+      const tabs = document.getElementById("duaTabs");
+      tabs.innerHTML = DUAS.map((d, i) =>
+        `<button class="chip ${i === 0 ? "active" : ""}" data-id="${d.id}">${d.title}</button>`
+      ).join("");
+      tabs.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          tabs.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+          btn.classList.add("active");
+          renderDua(btn.dataset.id);
+        });
+      });
+      renderDua(DUAS[0].id);
+    }
+
+    function renderDua(id) {
+      const d = DUAS.find(x => x.id === id);
+      document.getElementById("duaContent").innerHTML = `
+        <h3 style="margin-top:0;">${d.title} Namazı Sonrası Dua</h3>
+        <div class="arabic">${d.arabic}</div>
+        <div class="translit"><b>Okunuşu:</b> ${d.translit}</div>
+        <div class="meaning"><b>Anlamı:</b> ${d.meaning}</div>
+        <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
+        <div class="meaning"><b>Tavsiye Edilen Tesbihat / Zikir:</b> ${d.extra}</div>
+      `;
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("light");
+    });
+
+    document.getElementById("citySelect").value = state.city;
+    document.getElementById("citySelect").addEventListener("change", e => {
+      const city = e.target.value;
+      state.city = city;
+      state.useGps = false;
+      state.lat = CITY_COORDS[city].lat;
+      state.lon = CITY_COORDS[city].lon;
+      saveState();
+      fetchTimings();
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", fetchTimings);
+
+    document.getElementById("gpsBtn").addEventListener("click", () => {
+      if (!navigator.geolocation) return alert("Tarayıcın konum özelliğini desteklemiyor.");
+      navigator.geolocation.getCurrentPosition(pos => {
+        state.lat = pos.coords.latitude;
+        state.lon = pos.coords.longitude;
+        state.useGps = true;
+        saveState();
+        fetchTimings();
+      }, () => alert("Konum izni alınamadı. İl seçimi ile devam edebilirsin."));
+    });
+
+    document.getElementById("compassPermBtn").addEventListener("click", async () => {
+      try {
+        if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+          const perm = await DeviceOrientationEvent.requestPermission();
+          if (perm !== "granted") {
+            document.getElementById("compassStatus").textContent = "Pusula izni reddedildi.";
+            return;
+          }
+        }
+        window.addEventListener("deviceorientation", e => {
+          const heading = e.webkitCompassHeading !== undefined ? e.webkitCompassHeading : (360 - (e.alpha || 0));
+          updateQiblaUI(heading);
+        }, true);
+        document.getElementById("compassStatus").textContent = "Pusula aktif! Telefonu yatay tut ve çevir.";
+      } catch {
+        document.getElementById("compassStatus").textContent = "Bu cihazda canlı pusula sensörü desteklenmiyor.";
+      }
+    });
+
+    updateScoreUI();
+    initSurahs();
+    initDuas();
+    updateQiblaUI();
+    fetchTimings();
+  </script>
+</body>
+</html>
