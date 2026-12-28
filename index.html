@@ -106,6 +106,20 @@
     .stat-box b { display: block; font-size: 16px; font-weight: 800; }
     .stat-box span { font-size: 11px; color: var(--muted); font-weight: 500; }
 
+    .hadith-card {
+      background: var(--surface);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .hadith-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: 700; color: var(--gold); margin-bottom: 8px;
+    }
+    .hadith-text { font-size: 14px; line-height: 1.7; color: var(--text); margin: 0 0 8px; }
+    .hadith-src { font-size: 12px; color: var(--muted); }
+
     /* TOOLBAR */
     .toolbar { display: flex; gap: 8px; margin-bottom: 12px; }
     select, input, .btn {
@@ -343,6 +357,14 @@
           <option value="Diyarbakir">Diyarbakır</option>
         </select>
         <button class="btn primary" id="refreshBtn">Yenile</button>
+      </div>
+      <div class="hadith-card">
+        <div class="hadith-top">
+          <span>📜 Günün Hadisi</span>
+          <span id="hadithDayLabel">--</span>
+        </div>
+        <p class="hadith-text" id="hadithText">Yükleniyor...</p>
+        <div class="hadith-src" id="hadithSource"></div>
       </div>
       <div class="vakit-grid" id="vakitList"></div>
     </section>
@@ -588,40 +610,40 @@
       ],
       tesbih: [
         {
-          title: "1. Selam Sonrası (Allâhümme entes-selâm)",
+          title: "1. Farz Selamı Sonrası (Camide İlk Kalıp)",
           ar: "اَللّٰهُمَّ اَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْاِكْرَامِ",
-          latin: "Allâhümme entes-selâmü ve minkes-selâm, tebârekte yâ zel-celâli vel-ikrâm.",
-          m: "Farzdan selam verildikten hemen sonra okunur. Ardından son sünnet varsa kılınır."
+          latin: "Allâhümme entes-selâmü ve minkes-selâm, tebârekte yâ zel-celâli vel-ikrâm. (Son sünnet varsa önce kılınır.)",
+          m: "Farz namazın selamından sonra okunur."
         },
         {
-          title: "2. Salâvat-ı Şerîfe (Alâ Rasûlinâ Salavât)",
+          title: "2. Alâ Rasûlinâ Salavât",
           ar: "عَلٰى رَسُولِنَا صَلَوَاتٌ ۝ اَللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰى اٰلِ سَيِّدِنَا مُحَمَّدٍ",
           latin: "Alâ Rasûlinâ salavât: Allâhümme salli alâ seyyidinâ Muhammedin ve alâ âli seyyidinâ Muhammed.",
-          m: "Peygamber Efendimize (s.a.v.) salât ve selâm getirilir."
+          m: "Cami tesbihatındaki salâvat kalıbı."
         },
         {
           title: "3. Sübhânallâhi vel-Hamdü Lillâhi",
           ar: "سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَٓا اِلٰهَ اِلَّا اللّٰهُ وَاللّٰهُ اَكْبَرُ ۝ وَلَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظ۪يمِ",
           latin: "Sübhânallâhi vel-hamdü lillâhi ve lâ ilâhe illallâhü vallâhü ekber. Ve lâ havle ve lâ kuvvete illâ billâhil-aliyyil-azîm.",
-          m: "Allah'ı tenzih ve hamd ile tesbihe giriş yapılır."
+          m: "Tesbihat girişi."
         },
         {
-          title: "4. Âyetel Kürsî (Tesbihten Önce)",
+          title: "4. Âyetel Kürsî",
           ar: "اَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّج۪يمِ ۝ بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ ۝ اَللّٰهُ لَٓا اِلٰهَ اِلَّا هُوَۚ اَلْحَيُّ الْقَيُّومُۚ لَا تَاْخُذُهُ سِنَةٌ وَلَا نَوْمٌۜ لَهُ مَا فِي السَّمٰوَاتِ وَمَا فِي الْاَرْضِۜ مَنْ ذَا الَّذ۪ي يَشْفَعُ عِنْدَهُٓ اِلَّا بِاِذْنِهِۜ يَعْلَمُ مَا بَيْنَ اَيْد۪يهِمْ وَمَا خَلْفَهُمْۚ وَلَا يُح۪يطُونَ بِشَيْءٍ مِنْ عِلْمِهِٓ اِلَّا بِمَا شَٓاءَۚ وَسِعَ كُرْسِيُّهُ السَّمٰوَاتِ وَالْاَرْضَۚ وَلَا يَؤُ۫دُهُ حِفْظُهُمَاۚ وَهُوَ الْعَلِيُّ الْعَظ۪يمُ",
-          latin: "Eûzü billâhimineş-şeytânir-racîm. Bismillâhir-rahmânir-rahîm. Allâhü lâ ilâhe illâ hüvel hayyül kayyûm. Lâ te'huzühû sinetün ve lâ nevm. Lehû mâ fis-semâvâti ve mâ fil-ard. Men zellezî yeşfeu indehû illâ bi-iznih. Ya'lemü mâ beyne eydîhim ve mâ halfehüm. Ve lâ yühîtûne bi-şey'in min ilmihî illâ bimâ şâe. Vesia kürsiyyühüs-semâvâti vel-ard. Ve lâ yeûdühû hıfzuhümâ. Ve hüvel aliyyül azîm.",
-          m: "33'lü tesbihat çekilmeden önce Âyetel Kürsî okunur."
+          latin: "Eûzü billâhimineş-şeytânir-racîm. Bismillâhir-rahmânir-rahîm. Allâhü lâ ilâhe illâ hüvel hayyül kayyûm...",
+          m: "33'lü tesbihattan önce okunur."
         },
         {
-          title: "5. 33'lü Tesbihat (Sübhânallah · Elhamdülillah · Allâhu Ekber)",
-          ar: "سُبْحَانَ اللّٰهِ ﴿٣٣﴾ ۝ اَلْحَمْدُ لِلّٰهِ ﴿٣٣﴾ ۝ اَللّٰهُ اَكْبَرُ ﴿٣٣﴾",
+          title: "5. 33'lü Tesbihat",
+          ar: "سُبْحَانَ اللّٰهِ ﴿٣٣﴾ ۝ اَلْحَمْدُ لِلّٰهِ ﴿٣٣﴾ ۝ اللّٰهُ اَكْبَرُ ﴿٣٣﴾",
           latin: "33x Sübhânallâh · 33x Elhamdülillâh · 33x Allâhu Ekber.",
-          m: "Tesbih ile 33'er kez okunur."
+          m: "Her biri 33'er kez okunur."
         },
         {
-          title: "6. Tevhid & Dua",
+          title: "6. Tevhid, Sübhâne Rabbiye & Dua",
           ar: "لَٓا اِلٰهَ اِلَّا اللّٰهُ وَحْدَهُ لَا شَر۪يكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَد۪يرٌ ۝ سُبْحَانَ رَبِّيَ الْعَلِيِّ الْاَعْلَى الْوَهَّابِ",
-          latin: "Lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehül mülkü ve lehül hamdü ve hüve alâ külli şey'in kadîr. Ardından: Sübhâne rabbiyel aliyyil a'lel vehhâb ve namaz duası yapılır.",
-          m: "Tesbihat bu tevhid ve dua ile tamamlanır. Ardından vakte göre Hüvallâhüllezî (Sabah/Akşam) veya Âmenerrasûlü (Yatsı) okunur."
+          latin: "Lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehül mülkü ve lehül hamdü ve hüve alâ külli şey'in kadîr. Ardından: Sübhâne rabbiyel aliyyil a'lel vehhâb ve namaz duası.",
+          m: "Tesbihat bitişi; vakte göre Hüvallâhüllezî veya Âmenerrasûlü eklenir."
         }
       ],
       vakit: [
@@ -945,7 +967,33 @@
       }, true);
     });
 
-    renderStats(); renderSure(); renderFlow(); updateQibla(); fetchVakit();
+    const HADITH_BANK = [
+      { t: "Ameller niyetlere göredir; herkese niyet ettiği şey vardır.", s: "Buhârî, Bed'ü'l-Vahy, 1" },
+      { t: "Kolaylaştırınız, zorlaştırmayınız; müjdeleyiniz, nefret ettirmeyiniz.", s: "Buhârî, İlim, 11" },
+      { t: "İnsanların en hayırlısı, insanlara faydalı olandır.", s: "Mu'cemü'l-Evsat" },
+      { t: "Temizlik imanın yarısıdır.", s: "Müslim, Tahâret, 1" },
+      { t: "Müslüman, elinden ve dilinden diğer Müslümanların selamette olduğu kimsedir.", s: "Buhârî, Îmân, 4" },
+      { t: "Sözlerin en hayırlısı Allah'ın kitabı, yolların en hayırlısı Muhammed'in yoludur.", s: "Müslim, Cum'a, 43" },
+      { t: "Güzel söz sadakadır.", s: "Buhârî, Cihâd, 128" },
+      { t: "Kardeşinin yüzüne tebessüm etmen sadakadır.", s: "Tirmizî, Birr, 36" },
+      { t: "Komşusu açken tok yatan bizden değildir.", s: "Hâkim, Müstedrek" },
+      { t: "Dua ibadetin özüdür.", s: "Tirmizî, Daavât, 1" },
+      { t: "Kulun Rabbine en yakın olduğu an secde hâlidir.", s: "Müslim, Salât, 215" },
+      { t: "Kıyamet günü kulun ilk hesaba çekileceği amel namazdır.", s: "Tirmizî, Salât, 188" },
+      { t: "Doğruluk iyiliğe, iyilik cennete götürür.", s: "Buhârî, Edeb, 69" },
+      { t: "Öfkelenme!", s: "Buhârî, Edeb, 76" }
+    ];
+    function renderHadith() {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 0);
+      const dayOfYear = Math.floor((now - start) / 86400000);
+      const item = HADITH_BANK[dayOfYear % HADITH_BANK.length];
+      document.getElementById("hadithDayLabel").textContent = `Gün ${dayOfYear}`;
+      document.getElementById("hadithText").textContent = `“${item.t}”`;
+      document.getElementById("hadithSource").textContent = item.s;
+    }
+
+    renderHadith();     renderStats(); renderSure(); renderFlow(); updateQibla(); fetchVakit();
   </script>
 </body>
 </html>
