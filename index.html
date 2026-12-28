@@ -191,12 +191,29 @@
       z-index: 3;
     }
     /* Metin Kartları */
+    .section-switch {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .section-switch .btn {
+      flex: 1;
+      text-align: center;
+      padding: 9px;
+      font-size: 13px;
+    }
+    .section-switch .btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
     .sub-tabs {
       display: flex;
       gap: 6px;
       overflow-x: auto;
       padding-bottom: 6px;
       margin-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
     }
     .chip {
       white-space: nowrap;
@@ -222,6 +239,8 @@
     .meaning { color: var(--muted); font-size: 14px; line-height: 1.6; }
     .ayah-block { border-bottom: 1px solid var(--border); padding: 10px 0; }
     .ayah-block:last-child { border-bottom: none; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+    .sub-head { margin: 0 0 6px; font-size: 15px; color: var(--accent); }
     /* Alt Menü */
     nav.bottom-nav {
       position: fixed;
@@ -322,13 +341,17 @@
       </div>
     </section>
 
-    <!-- SEKME 3: SURELER & YASİN -->
+    <!-- SEKME 3: NAMAZ SURELERİ & NAMAZ İÇİ DUALAR -->
     <section id="tab-sureler" class="tab-pane">
+      <div class="section-switch">
+        <button class="btn active" id="modeSureBtn">Namaz Sureleri & Yâsîn</button>
+        <button class="btn" id="modeIcDuaBtn">Namaz İçi Dualar & Tesbihler</button>
+      </div>
       <div class="sub-tabs" id="surahTabs"></div>
       <div class="card" id="surahContent"></div>
     </section>
 
-    <!-- SEKME 4: VAKİT DUALARI -->
+    <!-- SEKME 4: NAMAZ SONRASI DUALAR -->
     <section id="tab-dualar" class="tab-pane">
       <div class="sub-tabs" id="duaTabs"></div>
       <div class="card" id="duaContent"></div>
@@ -338,8 +361,8 @@
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="vakitler"><span class="ico">🕌</span>Vakitler</button>
     <button class="nav-btn" data-tab="kible"><span class="ico">🧭</span>Kıble</button>
-    <button class="nav-btn" data-tab="sureler"><span class="ico">📖</span>Sure & Yasin</button>
-    <button class="nav-btn" data-tab="dualar"><span class="ico">🤲</span>Dualar</button>
+    <button class="nav-btn" data-tab="sureler"><span class="ico">📖</span>Sure & Dua</button>
+    <button class="nav-btn" data-tab="dualar"><span class="ico">🤲</span>Namaz Sonrası</button>
   </nav>
 
   <script>
@@ -374,11 +397,60 @@
         meaning: "Rahmân ve Rahîm olan Allah'ın adıyla. Hamd, âlemlerin Rabbi, Rahmân, Rahîm, hesap ve ceza gününün sahibi Allah'a mahsustur. Yalnız sana kulluk eder ve yalnız senden yardım dileriz. Bizi doğru yola, kendilerine nimet verdiklerinin yoluna ilet; gazaba uğrayanların ve sapıtanlarınkine değil."
       },
       {
+        id: "fil",
+        title: "Fîl",
+        arabic: "اَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِاَصْحَابِ الْف۪يلِۜ ﴿١﴾ اَلَمْ يَجْعَلْ كَيْدَهُمْ ف۪ي تَضْل۪يلٍۙ ﴿٢﴾ وَاَرْسَلَ عَلَيْهِمْ طَيْراً اَبَاب۪يلَۙ ﴿٣﴾ تَرْم۪يهِمْ بِحِجَارَةٍ مِنْ سِجّ۪يلٍۙ ﴿٤﴾ فَجَعَلَهُمْ كَعَصْفٍ مَاْكُولٍ ﴿٥﴾",
+        translit: "Elem tera keyfe feale rabbüke bi-ashâbil fîl. Elem yec'al keydehüm fî tadlîl. Ve ersele aleyhim tayran ebâbîl. Termîhim bi-hicâratin min siccîl. Fecealehüm ke-asfin me'kûl.",
+        meaning: "Rabbinin fil sahiplerine neler ettiğini görmedin mi? Onların tuzaklarını boşa çıkarmadı mı? Üzerlerine sürü sürü kuşlar gönderdi. Onlara balçıktan pişirilmiş taşlar atıyorlardı. Böylece onları yenilmiş ekin yaprağı gibi kıldı."
+      },
+      {
+        id: "kureys",
+        title: "Kureyş",
+        arabic: "لِا۪يلَافِ قُرَيْشٍۙ ﴿١﴾ ا۪يلَافِهِمْ رِحْلَةَ الشِّتَٓاءِ وَالصَّيْفِۚ ﴿٢﴾ فَلْيَعْبُدُوا رَبَّ هٰذَا الْبَيْتِۙ ﴿٣﴾ اَلَّذ۪ٓي اَطْعَمَهُمْ مِنْ جُوعٍ وَاٰمَنَهُمْ مِنْ خَوْفٍ ﴿٤﴾",
+        translit: "Li-îlâfi kurayş. Îlâfihim rıhleteş-şitâi ves-sayf. Felya'büdû rabbe hâzel-beyt. Ellezî et'amehüm min cûın ve âmenehüm min havf.",
+        meaning: "Kureyş'e imkân sağlandığı için, kış ve yaz yolculuklarında onları alıştırıp esen kıldığı için, kendilerini açlıktan doyuran ve korkudan emin kılan bu Beyt'in (Kâbe'nin) Rabbine kulluk etsinler."
+      },
+      {
+        id: "maun",
+        title: "Mâûn",
+        arabic: "اَرَاَيْتَ الَّذ۪ي يُكَذِّبُ بِالدّ۪ينِۜ ﴿١﴾ فَذٰلِكَ الَّذ۪ي يَدُعُّ الْيَت۪يمَۙ ﴿٢﴾ وَلَا يَحُضُّ عَلٰى طَعَامِ الْمِسْك۪ينِۜ ﴿٣﴾ فَوَيْلٌ لِلْمُصَلّ۪ينَۙ ﴿٤﴾ اَلَّذ۪ينَ هُمْ عَنْ صَلَاتِهِمْ سَاهُونَۙ ﴿٥﴾ اَلَّذ۪ينَ هُمْ يُرَٓاؤُ۫نَۙ ﴿٦﴾ وَيَمْنَعُونَ الْمَاعُونَ ﴿٧﴾",
+        translit: "Eraeytellezî yükezzibü bid-dîn. Fezâlikellezî yedu'ul yetîm. Ve lâ yehuddu alâ taâmil miskîn. Feveylül lil musallîn. Ellezîne hüm an salâtihim sâhûn. Ellezîne hüm yürâûn. Ve yemneûnel mâûn.",
+        meaning: "Dini yalanlayanı gördün mü? İşte o, yetimi itip kakar; yoksulu doyurmaya teşvik etmez. Yazıklar olsun o namaz kılanlara ki, onlar namazlarından gafildirler, gösteriş yaparlar ve en ufak bir yardıma bile engel olurlar."
+      },
+      {
+        id: "kevser",
+        title: "Kevser",
+        arabic: "اِنَّٓا اَعْطَيْنَاكَ الْكَوْثَرَۜ ﴿١﴾ فَصَلِّ لِرَبِّكَ وَانْحَرْۜ ﴿٢﴾ اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ ﴿٣﴾",
+        translit: "İnnâ a'taynâkel kevser. Fesalli lirabbike venhar. İnne şânieke hüvel ebter.",
+        meaning: "Şüphesiz biz sana Kevser'i verdik. O hâlde Rabbin için namaz kıl ve kurban kes. Doğrusu sana buğzeden, soyu kesik olanın ta kendisidir."
+      },
+      {
+        id: "kafirun",
+        title: "Kâfirûn",
+        arabic: "قُلْ يَٓا اَيُّهَا الْكَافِرُونَۙ ﴿١﴾ لَٓا اَعْبُدُ مَا تَعْبُدُونَۙ ﴿٢﴾ وَلَٓا اَنْتُمْ عَابِدُونَ مَٓا اَعْبُدُۚ ﴿٣﴾ وَلَٓا اَنَا عَابِدٌ مَا عَبَدْتُمْۙ ﴿٤﴾ وَلَٓا اَنْتُمْ عَابِدُونَ مَٓا اَعْبُدُۜ ﴿٥﴾ لَكُمْ د۪ينُكُمْ وَلِيَ د۪ينِ ﴿٦﴾",
+        translit: "Kul yâ eyyühel kâfirûn. Lâ a'büdü mâ ta'büdûn. Ve lâ entüm âbidûne mâ a'büd. Ve lâ ene âbidün mâ abedtüm. Ve lâ entüm âbidûne mâ a'büd. Leküm dînüküm veliye dîn.",
+        meaning: "De ki: Ey kâfirler! Ben sizin taptıklarınıza tapmam. Siz de benim taptığıma tapacak değilsiniz. Ben de sizin taptıklarınıza tapacak değilim. Siz de benim taptığıma tapacak değilsiniz. Sizin dininiz size, benim dinim banadır."
+      },
+      {
+        id: "nasr",
+        title: "Nasr",
+        arabic: "اِذَا جَٓاءَ نَصْرُ اللّٰهِ وَالْفَتْحُۙ ﴿١﴾ وَرَاَيْتَ النَّاسَ يَدْخُلُونَ ف۪ي د۪ينِ اللّٰهِ اَفْوَاجاًۙ ﴿٢﴾ فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُۜ اِنَّهُ كَانَ تَوَّاباً ﴿٣﴾",
+        translit: "İzâ câe nasrullâhi vel feth. Ve raeyten nâse yedhulûne fî dînillâhi efvâcâ. Fesebbih bihamdi rabbike vestağfirh. İnnehû kâne tevvâbâ.",
+        meaning: "Allah'ın yardımı ve fetih geldiğinde ve insanların bölük bölük Allah'ın dinine girdiklerini gördüğünde, Rabbine hamd ederek O'nu tesbih et ve O'ndan bağışlanma dile. Çünkü O, tövbeleri çok kabul edendir."
+      },
+      {
+        id: "tebbet",
+        title: "Tebbet",
+        arabic: "تَبَّتْ يَدَٓا اَب۪ي لَهَبٍ وَتَبَّۜ ﴿١﴾ مَٓا اَغْنٰى عَنْهُ مَالُهُ وَمَا كَسَبَۜ ﴿٢﴾ سَيَصْلٰى نَاراً ذَاتَ لَهَبٍۚ ﴿٣﴾ وَامْرَاَتُهُۜ حَمَّالَةَ الْحَطَبِۚ ﴿٤﴾ ف۪ي ج۪يدِهَا حَبْلٌ مِنْ مَسَدٍ ﴿٥﴾",
+        translit: "Tebbet yedâ ebî lehebin ve tebb. Mâ ağnâ anhü mâlühû ve mâ keseb. Seyaslâ nâran zâte leheb. Vemraetühû hammâletel hatab. Fî cîdihâ hablün min mesed.",
+        meaning: "Ebu Leheb'in iki eli kurusun! Kurudu da. Malı ve kazandıkları ona fayda vermedi. O, alevli bir ateşe girecektir. Odun taşıyıcısı olan karısı da boynunda bükülmüş hurma lifinden bir ip olduğu hâlde ateşe girecektir."
+      },
+      {
         id: "ihlas",
         title: "İhlâs",
         arabic: "قُلْ هُوَ اللّٰهُ اَحَدٌۚ ﴿١﴾ اَللّٰهُ الصَّمَدُۚ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْۙ ﴿٣﴾ وَلَمْ يَكُنْ لَهُ كُفُواً اَحَدٌ ﴿٤﴾",
         translit: "Kul hüvallâhü ehad. Allâhüssamed. Lem yelid ve lem yûled. Ve lem yekün lehû küfüven ehad.",
-        meaning: "De ki: O Allah tektir. Allah Samed'dir (her şey O'na muhtaçtır, O hiçbir şeye muhtaç değildir). Doğurmamış ve doğurulmamıştır. Hiçbir şey O'na denk değildir."
+        meaning: "De ki: O Allah tektir. Allah Samed'dir. Doğurmamış ve doğurulmamıştır. Hiçbir şey O'na denk değildir."
       },
       {
         id: "felak",
@@ -392,65 +464,169 @@
         title: "Nâs",
         arabic: "قُلْ اَعُوذُ بِرَبِّ النَّاسِۙ ﴿١﴾ مَلِكِ النَّاسِۙ ﴿٢﴾ اِلٰهِ النَّاسِۙ ﴿٣﴾ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِۖ ﴿٤﴾ اَلَّذ۪ي يُوَسْوِسُ ف۪ي صُدُورِ النَّاسِۙ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾",
         translit: "Kul eûzü birabbin nâs. Melikin nâs. İlâhin nâs. Min şerril vesvâsil hannâs. Ellezî yüvesvisü fî sudûrin nâs. Minel cinneti ven nâs.",
-        meaning: "De ki: İnsanların kalplerine vesvese veren, sinsi vesvesecinin şerrinden, gerek cinlerden gerek insanlardan olsun, insanların Rabbine, insanların Melik'ine, insanların İlâh'ına sığınırım."
+        meaning: "De ki: İnsanların kalplerine vesvese veren sinsi vesvesecinin şerrinden, gerek cinlerden gerek insanlardan olsun, insanların Rabbine, Melik'ine ve İlâh'ına sığınırım."
+      },
+      { id: "yasin", title: "Yâsîn-i Şerîf (Tam)", isApi: true, number: 36 }
+    ];
+
+    const INNER_DUAS = [
+      {
+        id: "subhaneke",
+        title: "Sübhâneke",
+        arabic: "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالٰى جَدُّكَ (وَجَلَّ ثَنَاؤُكَ) وَلَا إِلٰهَ غَيْرُكَ",
+        translit: "Sübhânekellâhümme ve bihamdik, ve tebârekesmük, ve teâlâ ceddük, (ve celle senâük*) ve lâ ilâhe ğayrük.",
+        meaning: "Allah'ım! Sen eksik sıfatlardan pak ve uzaksın. Seni daima böyle tenzih eder ve överim. Senin adın mübarektir. Varlığın her şeyden üstündür. (*Cenaze namazında 've celle senâük' eklenir.) Senden başka ilah yoktur."
       },
       {
-        id: "kevser",
-        title: "Kevser",
-        arabic: "اِنَّٓا اَعْطَيْنَاكَ الْكَوْثَرَۜ ﴿١﴾ فَصَلِّ لِرَبِّكَ وَانْحَرْۜ ﴿٢﴾ اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ ﴿٣﴾",
-        translit: "İnnâ a'taynâkel kevser. Fesalli lirabbike venhar. İnne şânieke hüvel ebter.",
-        meaning: "Şüphesiz biz sana Kevser'i verdik. O hâlde Rabbin için namaz kıl ve kurban kes. Doğrusu sana buğzeden, soyu kesik olanın ta kendisidir."
+        id: "tahiyyat",
+        title: "Ettehiyyâtü",
+        arabic: "اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِح۪ينَ اَشْهَدُ اَنْ لَٓا اِلٰهَ اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّداً عَبْدُهُ وَرَسُولُهُ",
+        translit: "Ettehiyyâtü lillâhi ves-salavâtü vet-tayyibât. Esselâmü aleyke eyyühen-nebiyyü ve rahmetullâhi ve berakâtüh. Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn. Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve rasûlüh.",
+        meaning: "Her türlü hürmet, salavat ve bütün iyilikler Allah'adır. Ey Peygamber! Allah'ın selamı, rahmeti ve bereketi senin üzerine olsun. Selam bize ve Allah'ın salih kullarının üzerine olsun. Şahitlik ederim ki Allah'tan başka ilah yoktur ve yine şahitlik ederim ki Muhammed O'nun kulu ve elçisidir."
+      },
+      {
+        id: "salli",
+        title: "Allâhümme Salli",
+        arabic: "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى اٰلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلٰى اِبْرَاه۪يمَ وَعَلٰى اٰلِ اِبْرَاه۪يمَ اِنَّكَ حَم۪يدٌ مَج۪يدٌ",
+        translit: "Allâhümme salli alâ Muhammedin ve alâ âli Muhammed. Kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm. İnneke hamîdün mecîd.",
+        meaning: "Allah'ım! Hz. İbrahim'e ve ailesine rahmet ettiğin gibi, Hz. Muhammed'e ve ailesine de rahmet eyle. Şüphesiz Sen övülmeye layıksın, şanın yücedir."
+      },
+      {
+        id: "barik",
+        title: "Allâhümme Bârik",
+        arabic: "اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَعَلٰى اٰلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلٰى اِبْرَاه۪يمَ وَعَلٰى اٰلِ اِبْرَاه۪يمَ اِنَّكَ حَم۪يدٌ مَج۪يدٌ",
+        translit: "Allâhümme bârik alâ Muhammedin ve alâ âli Muhammed. Kemâ bârekte alâ İbrâhîme ve alâ âli İbrâhîm. İnneke hamîdün mecîd.",
+        meaning: "Allah'ım! Hz. İbrahim'i ve ailesini mübarek kıldığın gibi, Hz. Muhammed'i ve ailesini de mübarek kıl. Şüphesiz Sen övülmeye layıksın, şanın yücedir."
+      },
+      {
+        id: "rabbena",
+        title: "Rabbenâ Duaları",
+        arabic: "رَبَّنَٓا اٰتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْاٰخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ ﴿١﴾ رَبَّنَا اغْفِرْ ل۪ي وَلِوَالِدَيَّ وَلِلْمُؤْمِن۪ينَ يَوْمَ يَقُومُ الْحِسَابُ ﴿٢﴾",
+        translit: "Rabbenâ âtinâ fid-dünyâ haseneten ve fil-âhirati haseneten ve kınâ azâben-nâr. • Rabbenağfirlî ve li-vâlideyye ve lil-mü'minîne yevme yekûmül hisâb.",
+        meaning: "Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru. • Rabbimiz! Hesap görüleceği gün beni, anne-babamı ve bütün müminleri bağışla."
+      },
+      {
+        id: "ruku-secde",
+        title: "Rükû & Secde",
+        arabic: "رُكُوع: سُبْحَانَ رَبِّيَ الْعَظ۪يمِ ﴿٣﴾ • سَجْدَة: سُبْحَانَ رَبِّيَ الْاَعْلٰى ﴿٣﴾ • قَوْمَة: سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ، رَبَّنَا وَلَكَ الْحَمْدُ",
+        translit: "Rükû: Sübhâne rabbiyel azîm (3 kez). • Rükûdan kalkarken: Semiallâhü limen hamideh; ayakta: Rabbenâ ve lekel hamd. • Secde: Sübhâne rabbiyel a'lâ (3 kez).",
+        meaning: "Rükû: Yüce olan Rabbim her türlü eksiklikten uzaktır. • Rükûdan doğrulurken: Allah kendisine hamd edeni işitir. Rabbimiz, hamd Sana mahsustur. • Secde: En yüce olan Rabbim her türlü eksiklikten uzaktır."
+      },
+      {
+        id: "kunut",
+        title: "Kunût (1-2)",
+        arabic: "اَللّٰهُمَّ اِنَّا نَسْتَع۪ينُكَ وَنَسْتَغْفِرُكَ وَنَسْتَهْد۪يكَ وَنُؤْمِنُ بِكَ وَنَتُوبُ اِلَيْكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْن۪ي عَلَيْكَ الْخَيْرَ كُلَّهُ نَشْكُرُكَ وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ ۝ اَللّٰهُمَّ اِيَّاكَ نَعْبُدُ وَلَكَ نُصَلّ۪ي وَنَسْجُدُ وَاِلَيْكَ نَسْعٰى وَنَحْفِدُ نَرْجُو رَحْمَتَكَ وَنَخْشٰى عَذَابَكَ اِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ",
+        translit: "Allâhümme innâ nesteînüke ve nestağfirüke ve nestehdîk. Ve nü'minü bike ve netûbü ileyk. Ve netevekkelü aleyke ve nüsnî aleykel hayra küllehû neşkürüke ve lâ nekfürük. Ve nahleu ve netrükü men yefcüruk. • Allâhümme iyyâke na'büdü ve leke nüsallî ve nescüd. Ve ileyke nes'â ve nahfid. Nercû rahmeteke ve nahşâ azâbek. İnne azâbeke bilküffâri mülhık.",
+        meaning: "Allah'ım! Senden yardım, bağışlanma ve hidayet dileriz. Sana inanır, tövbe eder ve güveniriz. Seni hayırla över, şükrederiz. • Allah'ım! Yalnız Sana kulluk eder, yalnız Senin için namaz kılar ve secde ederiz. Rahmetini umar, azabından korkarız."
       },
       {
         id: "ayetelkursi",
         title: "Âyetel Kürsî",
         arabic: "اَللّٰهُ لَٓا اِلٰهَ اِلَّا هُوَۚ اَلْحَيُّ الْقَيُّومُۚ لَا تَاْخُذُهُ سِنَةٌ وَلَا نَوْمٌۜ لَهُ مَا فِي السَّمٰوَاتِ وَمَا فِي الْاَرْضِۜ مَنْ ذَا الَّذ۪ي يَشْفَعُ عِنْدَهُٓ اِلَّا بِاِذْنِهِۜ يَعْلَمُ مَا بَيْنَ اَيْد۪يهِمْ وَمَا خَلْفَهُمْۚ وَلَا يُح۪يطُونَ بِشَيْءٍ مِنْ عِلْمِهِٓ اِلَّا بِمَا شَٓاءَۚ وَسِعَ كُرْسِيُّهُ السَّمٰوَاتِ وَالْاَرْضَۚ وَلَا يَؤُ۫دُهُ حِفْظُهُمَاۚ وَهُوَ الْعَلِيُّ الْعَظ۪يمُ",
-        translit: "Allâhü lâ ilâhe illâ hüvel hayyül kayyûm. Lâ te'huzühû sinetün ve lâ nevm. Lehû mâ fis semâvâti ve mâ fil ard...",
-        meaning: "Allah, kendisinden başka hiçbir ilah olmayandır. Diridir, kayyumdur. O'nu ne bir uyuklama tutabilir, ne de bir uyku. Göklerdeki ve yerdeki her şey O'nundur. O'nun kürsüsü bütün gökleri ve yeri kaplamıştır."
-      },
-      { id: "yasin", title: "Yâsîn-i Şerîf (Tam)", isApi: true, number: 36 }
+        translit: "Allâhü lâ ilâhe illâ hüvel hayyül kayyûm. Lâ te'huzühû sinetün ve lâ nevm. Lehû mâ fis-semâvâti ve mâ fil-ard. Men zellezî yeşfeu indehû illâ bi-iznih. Ya'lemü mâ beyne eydîhim ve mâ halfehüm. Ve lâ yühîtûne bi-şey'in min ilmihî illâ bimâ şâe. Vesia kürsiyyühüs-semâvâti vel-ard. Ve lâ yeûdühû hıfzuhümâ. Ve hüvel aliyyül azîm.",
+        meaning: "Allah, kendisinden başka hiçbir ilah olmayandır. Diridir, kayyumdur. O'nu ne uyuklama tutar ne de uyku. Göklerde ve yerde ne varsa O'nundur. O'nun izni olmadan katında kim şefaat edebilir? O, kullarının yaptıklarını ve yapacaklarını bilir. O'nun kürsüsü gökleri ve yeri kuşatmıştır."
+      }
     ];
 
-    const DUAS = [
+    const POST_PRAYER_DUAS = [
+      {
+        id: "genel",
+        title: "Her Vakit Sonrası",
+        sections: [
+          {
+            head: "Selam Sonrası İlk Dua",
+            arabic: "اَللّٰهُمَّ اَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْاِكْرَامِ",
+            translit: "Allâhümme entes-selâmü ve minkes-selâm, tebârekte yâ zel-celâli vel-ikrâm.",
+            meaning: "Allah'ım! Sen selâmsın, esenlik sendendir. Ey celal ve ikram sahibi, Sen yücesin."
+          },
+          {
+            head: "Tesbihat Sırası",
+            translit: "• 1x Âyetel Kürsî (Bkz. Namaz İçi Dualar sekmesi)
+• 33x Sübhânallâh
+• 33x Elhamdülillâh
+• 33x Allâhu Ekber
+• 1x Lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehül mülkü ve lehül hamdü ve hüve alâ külli şey'in kadîr.",
+            meaning: "Bu tesbihat her farz namazdan sonra okunması tavsiye edilen sünnettir."
+          }
+        ]
+      },
       {
         id: "sabah",
         title: "Sabah",
-        arabic: "اَللّٰهُمَّ اِنِّي اَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا",
-        translit: "Allâhümme innî es'elüke ilmen nâfian, ve rızkan tayyiben, ve amelen mütekabbelen.",
-        meaning: "Allah'ım! Senden faydalı ilim, helal ve temiz rızık ve kabul olunmuş amel isterim.",
-        extra: "Sabah namazından sonra ayrıca 3 kez İhlâs, Felâk, Nâs ve 10 kez 'Lâ ilâhe illallâhü vahdehû lâ şerîke leh...' okunması tavsiye edilir. Devamında Haşr Suresi'nin son 3 ayeti (Hüvallâhüllezî) okunur."
+        sections: [
+          {
+            head: "Sabah Namazı Sonrası — Haşr Suresi Son 3 Ayet (Hüvallâhüllezî)",
+            arabic: "هُوَ اللّٰهُ الَّذ۪ي لَٓا اِلٰهَ اِلَّا هُوَۚ عَالِمُ الْغَيْبِ وَالشَّهَادَةِۚ هُوَ الرَّحْمٰنُ الرَّح۪يمُ ﴿٢٢﴾ هُوَ اللّٰهُ الَّذ۪ي لَٓا اِلٰهَ اِلَّا هُوَۚ اَلْمَلِكُ الْقُدُّوسُ السَّلَامُ الْمُؤْمِنُ الْمُهَيْمِنُ الْعَز۪يزُ الْجَبَّارُ الْمُتَكَبِّرُۜ سُبْحَانَ اللّٰهِ عَمَّا يُشْرِكُونَ ﴿٢٣﴾ هُوَ اللّٰهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ لَهُ الْاَسْمَٓاءُ الْحُسْنٰىۜ يُسَبِّحُ لَهُ مَا فِي السَّمٰوَاتِ وَالْاَرْضِۚ وَهُوَ الْعَز۪يزُ الْحَك۪يمُ ﴿٢٤﴾",
+            translit: "Hüvallâhüllezî lâ ilâhe illâ hû. Âlimül ğaybi veş-şehâdeh. Hüver-rahmânür-rahîm. Hüvallâhüllezî lâ ilâhe illâ hû. El-melikül kuddûsüs-selâmül mü'minül müheyminül azîzül cebbârül mütekebbir. Sübhânallâhi ammâ yüşrikûn. Hüvallâhül hâlikul bâriül musavviru lehül esmâül hüsnâ. Yüsebbihu lehû mâ fis-semâvâti vel-ard. Ve hüvel azîzül hakîm.",
+            meaning: "O, kendisinden başka ilah olmayan, gaybı ve görüleni bilen, Rahmân ve Rahîm olan Allah'tır. O, Melik, Kuddûs, Selâm, Mü'min, Müheymin, Azîz, Cebbâr ve Mütekebbir olan Allah'tır. En güzel isimler O'nundur."
+          },
+          {
+            head: "Sabah Duası",
+            arabic: "اَللّٰهُمَّ اِنِّي اَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا",
+            translit: "Allâhümme innî es'elüke ilmen nâfian, ve rızkan tayyiben, ve amelen mütekabbelen.",
+            meaning: "Allah'ım! Senden faydalı ilim, helal ve temiz rızık ve kabul olunmuş amel isterim."
+          }
+        ]
       },
       {
         id: "ogle",
         title: "Öğle",
-        arabic: "اَللّٰهُمَّ اَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْاِكْرَامِ",
-        translit: "Allâhümme entes-selâmü ve minkes-selâm, tebârekte yâ zel-celâli vel-ikrâm.",
-        meaning: "Allah'ım! Sen selâmsın, esenlik sendendir. Ey celal ve ikram sahibi, Sen yücesin.",
-        extra: "33 Sübhânallah, 33 Elhamdülillah, 33 Allâhu Ekber tesbihatından sonra Âyetel Kürsî okunup günün işlerinde bereket ve kolaylık dilenir."
+        sections: [
+          {
+            head: "Öğle Namazı Sonrası",
+            arabic: "اَللّٰهُمَّ اَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْاِكْرَامِ",
+            translit: "Allâhümme entes-selâmü ve minkes-selâm, tebârekte yâ zel-celâli vel-ikrâm.",
+            meaning: "Tesbihat (33-33-33) ve Âyetel Kürsî okunduktan sonra günün geri kalanı için bereket, kolaylık ve muhafaza duası yapılır."
+          }
+        ]
       },
       {
         id: "ikindi",
         title: "İkindi",
-        arabic: "اَللّٰهُمَّ اَعِنِّي عَلٰى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
-        translit: "Allâhümme einnî alâ zikrike ve şükrike ve husni ibâdetik.",
-        meaning: "Allah'ım! Seni zikretmek, sana şükretmek ve sana güzelce kulluk etmek hususunda bana yardım et.",
-        extra: "Tesbihat ve Âyetel Kürsî'nin ardından Nebe (Amme) Suresi'nden bir bölüm veya kısa istiğfar duaları okunabilir."
+        sections: [
+          {
+            head: "İkindi Namazı Sonrası",
+            arabic: "اَللّٰهُمَّ اَعِنِّي عَلٰى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+            translit: "Allâhümme einnî alâ zikrike ve şükrike ve husni ibâdetik.",
+            meaning: "Allah'ım! Seni zikretmek, sana şükretmek ve sana güzelce kulluk etmek hususunda bana yardım et. (Tesbihat ve Âyetel Kürsî sonrasında okunur; dilenirse Nebe Suresi okunabilir.)"
+          }
+        ]
       },
       {
         id: "aksam",
         title: "Akşam",
-        arabic: "اَللّٰهُمَّ اَجِرْنَا مِنَ النَّارِ",
-        translit: "Allâhümme ecirnâ minen-nâr (7 defa).",
-        meaning: "Allah'ım! Bizi cehennem ateşinden koru.",
-        extra: "Akşam namazı sonrası Haşr Suresi'nin son üç ayetini (Hüvallâhüllezî) okumak, tesbihatı çekmek ve günün şükrünü eda etmek güzel bir sünnettir."
+        sections: [
+          {
+            head: "Akşam Namazı Sonrası (7 Defa)",
+            arabic: "اَللّٰهُمَّ اَجِرْنَا مِنَ النَّارِ",
+            translit: "Allâhümme ecirnâ minen-nâr (7 kez).",
+            meaning: "Allah'ım! Bizi cehennem ateşinden koru."
+          },
+          {
+            head: "Haşr Suresi Son 3 Ayet (Hüvallâhüllezî)",
+            arabic: "هُوَ اللّٰهُ الَّذ۪ي لَٓا اِلٰهَ اِلَّا هُوَۚ عَالِمُ الْغَيْبِ وَالشَّهَادَةِۚ هُوَ الرَّحْمٰنُ الرَّح۪يمُ ﴿٢٢﴾",
+            translit: "Sabah sekmesinde tam metni yer alan Hüvallâhüllezî (Haşr 22-24) akşam namazı tesbihatından sonra da okunur.",
+            meaning: "Ayrıca 33'lü tesbihat ve Âyetel Kürsî ile tamamlanır."
+          }
+        ]
       },
       {
         id: "yatsi",
-        title: "Yatsı",
-        arabic: "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي وَبِكَ اَرْفَعُهُ",
-        translit: "Bismike rabbî vada'tü cenbî ve bike erfeuhû.",
-        meaning: "Rabbim! Senin adınla yanımı (yatağa) koydum ve yine Senin yardımınla kaldırırım.",
-        extra: "Yatsı namazından sonra tesbihatla birlikte Âmenerrasûlü (Bakara 285-286) ve Mülk (Tebâreke) Suresi'nin okunması tavsiye edilir."
+        title: "Yatsı (Âmenerrasûlü)",
+        sections: [
+          {
+            head: "Âmenerrasûlü (Bakara Suresi 285–286)",
+            arabic: "اٰمَنَ الرَّسُولُ بِمَٓا اُنْزِلَ اِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَۜ كُلٌّ اٰمَنَ بِاللّٰهِ وَمَلٰٓئِكَتِه۪ وَكُتُبِه۪ وَرُسُلِه۪ۜ لَا نُفَرِّقُ بَيْنَ اَحَدٍ مِنْ رُسُلِه۪۠ وَقَالُوا سَمِعْنَا وَاَطَعْنَا غُفْرَانَكَ رَبَّنَا وَاِلَيْكَ الْمَص۪يرُ ﴿٢٨٥﴾ لَا يُكَلِّفُ اللّٰهُ نَفْساً اِلَّا وُسْعَهَاۜ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْۜ رَبَّنَا لَا تُؤَاخِذْنَٓا اِنْ نَس۪ينَٓا اَوْ اَخْطَاْنَاۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَٓا اِصْراً كَمَا حَمَلْتَهُ عَلَى الَّذ۪ينَ مِنْ قَبْلِنَاۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِه۪ۚ وَاعْفُ عَنَّا۠ وَاغْفِرْ لَنَا۠ وَارْحَمْنَا۠ اَنْتَ مَوْلٰينَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِر۪ينَ ﴿٢٨٦﴾",
+            translit: "Âmenerrasûlü bimâ ünzile ileyhi min rabbihî vel mü'minûn. Küllün âmene billâhi ve melâiketihî ve kütübihî ve rusülih. Lâ nüferriku beyne ehadin min rusülih. Ve kâlû semi'nâ ve eta'nâ ğufrâneke rabbenâ ve ileykel masîr. Lâ yükellifullâhü nefsen illâ vüs'ahâ. Lehâ mâ kesebet ve aleyhâ mektesebet. Rabbenâ lâ tüâhıznâ in nesînâ ev ahta'nâ. Rabbenâ ve lâ tahmil aleynâ ısran kemâ hameltehû alellezîne min kablinâ. Rabbenâ ve lâ tühammilnâ mâ lâ tâkate lenâ bih. Va'fü annâ, vağfir lenâ, verhamnâ. Ente mevlânâ fensurnâ alel kavmil kâfirîn.",
+            meaning: "Peygamber, Rabbinden kendisine indirilene iman etti, müminler de (iman ettiler). Her biri Allah'a, meleklerine, kitaplarına ve peygamberlerine iman ettiler. 'O'nun peygamberlerinden hiçbirini diğerinden ayırt etmeyiz' ve 'İşittik, itaat ettik. Ey Rabbimiz! Bağışlamanı dileriz; dönüş ancak Sanadır' dediler. Allah hiçbir kimseye gücünün yeteceğinden fazlasını yüklemez. Herkesin kazandığı iyilik kendi yararına, kötülük kendi zararınadır. Rabbimiz! Unutur veya yanılırsak bizi sorumlu tutma! Bize gücümüzün yetmediği şeyi yükleme! Bizi affet, bağışla ve bize merhamet et. Sen bizim Mevlâmızsın; kâfirler topluluğuna karşı bize yardım et."
+          },
+          {
+            head: "Yatma Öncesi Kısa Dua",
+            arabic: "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي وَبِكَ اَرْفَعُهُ",
+            translit: "Bismike rabbî vada'tü cenbî ve bike erfeuhû.",
+            meaning: "Rabbim! Senin adınla yanımı (yatağa) koydum ve yine Senin yardımınla kaldırırım."
+          }
+        ]
       }
     ];
 
@@ -467,7 +643,8 @@
       lastCompleteDate: localStorage.getItem("ezan_last_complete") || "",
       doneMap: JSON.parse(localStorage.getItem("ezan_done_map") || "{}"),
       qiblaAngle: 151.6,
-      countdownTimer: null
+      countdownTimer: null,
+      surahMode: "sure"
     };
 
     function getTodayDoneList() {
@@ -630,23 +807,25 @@
       }, 1000);
     }
 
-    function initSurahs() {
+    // --- SURELER & NAMAZ İÇİ DUALAR ---
+    function renderSurahSection() {
+      const list = state.surahMode === "sure" ? SURAHS : INNER_DUAS;
       const tabs = document.getElementById("surahTabs");
-      tabs.innerHTML = SURAHS.map((s, i) =>
+      tabs.innerHTML = list.map((s, i) =>
         `<button class="chip ${i === 0 ? "active" : ""}" data-id="${s.id}">${s.title}</button>`
       ).join("");
       tabs.querySelectorAll(".chip").forEach(btn => {
         btn.addEventListener("click", () => {
           tabs.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
           btn.classList.add("active");
-          renderSurah(btn.dataset.id);
+          renderSurahItem(list, btn.dataset.id);
         });
       });
-      renderSurah(SURAHS[0].id);
+      renderSurahItem(list, list[0].id);
     }
 
-    async function renderSurah(id) {
-      const s = SURAHS.find(x => x.id === id);
+    async function renderSurahItem(list, id) {
+      const s = list.find(x => x.id === id);
       const box = document.getElementById("surahContent");
       if (!s.isApi) {
         box.innerHTML = `
@@ -677,9 +856,24 @@
       }
     }
 
+    document.getElementById("modeSureBtn").addEventListener("click", () => {
+      state.surahMode = "sure";
+      document.getElementById("modeSureBtn").classList.add("active");
+      document.getElementById("modeIcDuaBtn").classList.remove("active");
+      renderSurahSection();
+    });
+
+    document.getElementById("modeIcDuaBtn").addEventListener("click", () => {
+      state.surahMode = "icdua";
+      document.getElementById("modeIcDuaBtn").classList.add("active");
+      document.getElementById("modeSureBtn").classList.remove("active");
+      renderSurahSection();
+    });
+
+    // --- NAMAZ SONRASI DUALAR ---
     function initDuas() {
       const tabs = document.getElementById("duaTabs");
-      tabs.innerHTML = DUAS.map((d, i) =>
+      tabs.innerHTML = POST_PRAYER_DUAS.map((d, i) =>
         `<button class="chip ${i === 0 ? "active" : ""}" data-id="${d.id}">${d.title}</button>`
       ).join("");
       tabs.querySelectorAll(".chip").forEach(btn => {
@@ -689,21 +883,22 @@
           renderDua(btn.dataset.id);
         });
       });
-      renderDua(DUAS[0].id);
+      renderDua(POST_PRAYER_DUAS[0].id);
     }
 
     function renderDua(id) {
-      const d = DUAS.find(x => x.id === id);
-      document.getElementById("duaContent").innerHTML = `
-        <h3 style="margin-top:0;">${d.title} Namazı Sonrası Dua</h3>
-        <div class="arabic">${d.arabic}</div>
-        <div class="translit"><b>Okunuşu:</b> ${d.translit}</div>
-        <div class="meaning"><b>Anlamı:</b> ${d.meaning}</div>
-        <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
-        <div class="meaning"><b>Tavsiye Edilen Tesbihat / Zikir:</b> ${d.extra}</div>
-      `;
+      const d = POST_PRAYER_DUAS.find(x => x.id === id);
+      const html = d.sections.map((sec, idx) => `
+        ${idx > 0 ? '<hr class="divider">' : ''}
+        <h4 class="sub-head">${sec.head}</h4>
+        ${sec.arabic ? `<div class="arabic">${sec.arabic}</div>` : ''}
+        ${sec.translit ? `<div class="translit">${sec.translit.replace(/\n/g, '<br>')}</div>` : ''}
+        ${sec.meaning ? `<div class="meaning">${sec.meaning}</div>` : ''}
+      `).join("");
+      document.getElementById("duaContent").innerHTML = `<h3 style="margin-top:0;">${d.title}</h3>${html}`;
     }
 
+    // --- GENEL ETKİLEŞİMLER ---
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -761,7 +956,7 @@
     });
 
     updateScoreUI();
-    initSurahs();
+    renderSurahSection();
     initDuas();
     updateQiblaUI();
     fetchTimings();
